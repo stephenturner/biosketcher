@@ -1,0 +1,1705 @@
+[
+ {
+  "file": "Lab_Equipment/micropipette.svg",
+  "name": "Micropipette",
+  "category": "Lab_Equipment",
+  "tags": [
+   "pipette",
+   "pipettor",
+   "p200",
+   "p1000",
+   "gilson",
+   "liquid handling"
+  ]
+ },
+ {
+  "file": "Lab_Equipment/multichannel-pipette.svg",
+  "name": "Multichannel pipette",
+  "category": "Lab_Equipment",
+  "tags": [
+   "8-channel",
+   "pipette",
+   "multi pipette",
+   "plate pipetting"
+  ]
+ },
+ {
+  "file": "Lab_Equipment/serological-pipette.svg",
+  "name": "Serological pipette",
+  "category": "Lab_Equipment",
+  "tags": [
+   "strippette",
+   "pipette",
+   "glass pipette",
+   "10 ml pipette"
+  ]
+ },
+ {
+  "file": "Lab_Equipment/pipette-tip.svg",
+  "name": "Pipette tip",
+  "category": "Lab_Equipment",
+  "tags": [
+   "tip",
+   "filter tip",
+   "disposable tip"
+  ]
+ },
+ {
+  "file": "Lab_Equipment/pipette-tip-box.svg",
+  "name": "Pipette tip box",
+  "category": "Lab_Equipment",
+  "tags": [
+   "tip rack",
+   "tips",
+   "box"
+  ]
+ },
+ {
+  "file": "Lab_Equipment/microcentrifuge-tube-closed.svg",
+  "name": "Microcentrifuge tube (closed)",
+  "category": "Lab_Equipment",
+  "tags": [
+   "eppendorf",
+   "1.5 ml tube",
+   "epi tube",
+   "snap cap tube",
+   "sample tube"
+  ]
+ },
+ {
+  "file": "Lab_Equipment/microcentrifuge-tube-open.svg",
+  "name": "Microcentrifuge tube (open)",
+  "category": "Lab_Equipment",
+  "tags": [
+   "eppendorf",
+   "1.5 ml tube",
+   "open tube",
+   "snap cap tube"
+  ]
+ },
+ {
+  "file": "Lab_Equipment/conical-tube-15ml.svg",
+  "name": "15 mL conical tube",
+  "category": "Lab_Equipment",
+  "tags": [
+   "falcon tube",
+   "15 ml tube",
+   "centrifuge tube",
+   "conical"
+  ]
+ },
+ {
+  "file": "Lab_Equipment/conical-tube-50ml.svg",
+  "name": "50 mL conical tube",
+  "category": "Lab_Equipment",
+  "tags": [
+   "falcon tube",
+   "50 ml tube",
+   "centrifuge tube",
+   "conical"
+  ]
+ },
+ {
+  "file": "Lab_Equipment/cryovial.svg",
+  "name": "Cryovial",
+  "category": "Lab_Equipment",
+  "tags": [
+   "cryotube",
+   "freezer vial",
+   "cryogenic vial",
+   "screw cap vial"
+  ]
+ },
+ {
+  "file": "Lab_Equipment/test-tube.svg",
+  "name": "Test tube",
+  "category": "Lab_Equipment",
+  "tags": [
+   "glass tube",
+   "culture tube",
+   "tube"
+  ]
+ },
+ {
+  "file": "Lab_Equipment/test-tube-rack.svg",
+  "name": "Test tube rack",
+  "category": "Lab_Equipment",
+  "tags": [
+   "tube rack",
+   "rack",
+   "test tubes",
+   "samples"
+  ]
+ },
+ {
+  "file": "Lab_Equipment/beaker.svg",
+  "name": "Beaker",
+  "category": "Lab_Equipment",
+  "tags": [
+   "glassware",
+   "glass beaker",
+   "solution",
+   "chemistry"
+  ]
+ },
+ {
+  "file": "Lab_Equipment/erlenmeyer-flask.svg",
+  "name": "Erlenmeyer flask",
+  "category": "Lab_Equipment",
+  "tags": [
+   "conical flask",
+   "flask",
+   "culture flask",
+   "glassware"
+  ]
+ },
+ {
+  "file": "Lab_Equipment/round-bottom-flask.svg",
+  "name": "Round-bottom flask",
+  "category": "Lab_Equipment",
+  "tags": [
+   "rbf",
+   "boiling flask",
+   "flask",
+   "glassware",
+   "synthesis"
+  ]
+ },
+ {
+  "file": "Lab_Equipment/graduated-cylinder.svg",
+  "name": "Graduated cylinder",
+  "category": "Lab_Equipment",
+  "tags": [
+   "measuring cylinder",
+   "cylinder",
+   "volume",
+   "glassware"
+  ]
+ },
+ {
+  "file": "Lab_Equipment/petri-dish.svg",
+  "name": "Petri dish",
+  "category": "Lab_Equipment",
+  "tags": [
+   "culture dish",
+   "plate",
+   "petri plate",
+   "dish"
+  ]
+ },
+ {
+  "file": "Lab_Equipment/petri-dish-colonies.svg",
+  "name": "Petri dish with colonies",
+  "category": "Lab_Equipment",
+  "tags": [
+   "agar plate",
+   "bacterial colonies",
+   "culture",
+   "colonies",
+   "plate"
+  ]
+ },
+ {
+  "file": "Lab_Equipment/cell-culture-flask.svg",
+  "name": "Cell culture flask (T75)",
+  "category": "Lab_Equipment",
+  "tags": [
+   "t75",
+   "t25",
+   "tissue culture flask",
+   "canted neck flask",
+   "cell culture",
+   "media"
+  ]
+ },
+ {
+  "file": "Lab_Equipment/6-well-plate.svg",
+  "name": "6-well plate",
+  "category": "Lab_Equipment",
+  "tags": [
+   "multiwell plate",
+   "culture plate",
+   "tissue culture plate",
+   "well plate"
+  ]
+ },
+ {
+  "file": "Lab_Equipment/96-well-plate.svg",
+  "name": "96-well plate",
+  "category": "Lab_Equipment",
+  "tags": [
+   "microplate",
+   "microtiter plate",
+   "assay plate",
+   "8x12",
+   "well plate",
+   "elisa"
+  ]
+ },
+ {
+  "file": "Lab_Equipment/syringe.svg",
+  "name": "Syringe",
+  "category": "Lab_Equipment",
+  "tags": [
+   "injection",
+   "needle",
+   "syringe",
+   "dose",
+   "vaccine"
+  ]
+ },
+ {
+  "file": "Lab_Equipment/needle.svg",
+  "name": "Hypodermic needle",
+  "category": "Lab_Equipment",
+  "tags": [
+   "needle",
+   "injection",
+   "hypodermic",
+   "sharps"
+  ]
+ },
+ {
+  "file": "Lab_Equipment/scalpel.svg",
+  "name": "Scalpel",
+  "category": "Lab_Equipment",
+  "tags": [
+   "blade",
+   "surgery",
+   "dissection",
+   "knife",
+   "surgical"
+  ]
+ },
+ {
+  "file": "Lab_Equipment/centrifuge.svg",
+  "name": "Benchtop centrifuge",
+  "category": "Lab_Equipment",
+  "tags": [
+   "centrifuge",
+   "spin",
+   "microcentrifuge",
+   "pellet",
+   "rotor"
+  ]
+ },
+ {
+  "file": "Lab_Equipment/microscope.svg",
+  "name": "Light microscope",
+  "category": "Lab_Equipment",
+  "tags": [
+   "microscope",
+   "upright microscope",
+   "brightfield",
+   "compound microscope",
+   "imaging",
+   "histology"
+  ]
+ },
+ {
+  "file": "Lab_Equipment/fluorescence-microscope.svg",
+  "name": "Fluorescence microscope",
+  "category": "Lab_Equipment",
+  "tags": [
+   "confocal",
+   "epifluorescence",
+   "fluorescence",
+   "imaging",
+   "laser scanning",
+   "microscope"
+  ]
+ },
+ {
+  "file": "Lab_Equipment/pcr-thermocycler.svg",
+  "name": "PCR thermocycler",
+  "category": "Lab_Equipment",
+  "tags": [
+   "pcr machine",
+   "thermal cycler",
+   "qpcr",
+   "amplification",
+   "thermocycler"
+  ]
+ },
+ {
+  "file": "Lab_Equipment/gel-electrophoresis.svg",
+  "name": "Gel electrophoresis box",
+  "category": "Lab_Equipment",
+  "tags": [
+   "agarose gel",
+   "electrophoresis",
+   "gel box",
+   "dna gel",
+   "bands",
+   "running gel"
+  ]
+ },
+ {
+  "file": "Lab_Equipment/western-blot.svg",
+  "name": "Western blot membrane",
+  "category": "Lab_Equipment",
+  "tags": [
+   "western",
+   "immunoblot",
+   "blot",
+   "membrane",
+   "protein bands",
+   "nitrocellulose",
+   "pvdf"
+  ]
+ },
+ {
+  "file": "Lab_Equipment/flow-cytometer.svg",
+  "name": "Flow cytometer",
+  "category": "Lab_Equipment",
+  "tags": [
+   "facs",
+   "cytometry",
+   "cell sorter",
+   "flow",
+   "laser"
+  ]
+ },
+ {
+  "file": "Lab_Equipment/dna-sequencer.svg",
+  "name": "DNA sequencer",
+  "category": "Lab_Equipment",
+  "tags": [
+   "ngs",
+   "sequencing",
+   "illumina",
+   "benchtop sequencer",
+   "next-generation sequencing",
+   "genomics"
+  ]
+ },
+ {
+  "file": "Lab_Equipment/plate-reader.svg",
+  "name": "Plate reader",
+  "category": "Lab_Equipment",
+  "tags": [
+   "microplate reader",
+   "spectrophotometer",
+   "elisa reader",
+   "absorbance",
+   "luminescence"
+  ]
+ },
+ {
+  "file": "Lab_Equipment/incubator.svg",
+  "name": "CO2 incubator",
+  "category": "Lab_Equipment",
+  "tags": [
+   "incubator",
+   "cell culture incubator",
+   "co2",
+   "37 degrees",
+   "tissue culture"
+  ]
+ },
+ {
+  "file": "Lab_Equipment/biosafety-cabinet.svg",
+  "name": "Biosafety cabinet",
+  "category": "Lab_Equipment",
+  "tags": [
+   "bsc",
+   "tissue culture hood",
+   "laminar flow hood",
+   "sterile hood",
+   "fume hood",
+   "cell culture hood"
+  ]
+ },
+ {
+  "file": "Lab_Equipment/ice-bucket.svg",
+  "name": "Ice bucket",
+  "category": "Lab_Equipment",
+  "tags": [
+   "ice",
+   "on ice",
+   "cold",
+   "sample storage",
+   "bucket"
+  ]
+ },
+ {
+  "file": "Lab_Equipment/vortex.svg",
+  "name": "Vortex mixer",
+  "category": "Lab_Equipment",
+  "tags": [
+   "vortexer",
+   "mixer",
+   "vortex",
+   "mix",
+   "shake"
+  ]
+ },
+ {
+  "file": "Lab_Equipment/balance.svg",
+  "name": "Analytical balance",
+  "category": "Lab_Equipment",
+  "tags": [
+   "scale",
+   "weigh",
+   "weighing",
+   "balance",
+   "mass"
+  ]
+ },
+ {
+  "file": "Lab_Equipment/magnetic-stirrer.svg",
+  "name": "Magnetic stirrer",
+  "category": "Lab_Equipment",
+  "tags": [
+   "stir plate",
+   "hot plate",
+   "stirrer",
+   "stir bar",
+   "mixing"
+  ]
+ },
+ {
+  "file": "Lab_Equipment/laptop.svg",
+  "name": "Laptop",
+  "category": "Lab_Equipment",
+  "tags": [
+   "computer",
+   "notebook",
+   "analysis",
+   "bioinformatics",
+   "pc"
+  ]
+ },
+ {
+  "file": "Lab_Equipment/desktop-computer.svg",
+  "name": "Desktop computer",
+  "category": "Lab_Equipment",
+  "tags": [
+   "computer",
+   "monitor",
+   "workstation",
+   "pc",
+   "screen"
+  ]
+ },
+ {
+  "file": "Lab_Equipment/server-rack.svg",
+  "name": "Server rack",
+  "category": "Lab_Equipment",
+  "tags": [
+   "server",
+   "hpc",
+   "cluster",
+   "data center",
+   "compute",
+   "high performance computing"
+  ]
+ },
+ {
+  "file": "Lab_Equipment/glove.svg",
+  "name": "Glove",
+  "category": "Lab_Equipment",
+  "tags": [
+   "nitrile glove",
+   "ppe",
+   "gloves",
+   "safety",
+   "hand"
+  ]
+ },
+ {
+  "file": "Lab_Equipment/lab-coat.svg",
+  "name": "Lab coat",
+  "category": "Lab_Equipment",
+  "tags": [
+   "coat",
+   "ppe",
+   "white coat",
+   "scientist",
+   "clothing"
+  ]
+ },
+ {
+  "file": "Lab_Equipment/safety-goggles.svg",
+  "name": "Safety goggles",
+  "category": "Lab_Equipment",
+  "tags": [
+   "goggles",
+   "eye protection",
+   "ppe",
+   "safety glasses"
+  ]
+ },
+ {
+  "file": "Lab_Equipment/reagent-bottle.svg",
+  "name": "Reagent bottle",
+  "category": "Lab_Equipment",
+  "tags": [
+   "media bottle",
+   "schott bottle",
+   "buffer",
+   "solution",
+   "bottle",
+   "pbs"
+  ]
+ },
+ {
+  "file": "Lab_Equipment/dropper.svg",
+  "name": "Dropper",
+  "category": "Lab_Equipment",
+  "tags": [
+   "pasteur pipette",
+   "eye dropper",
+   "drop",
+   "transfer pipette"
+  ]
+ },
+ {
+  "file": "Lab_Equipment/microscope-slide.svg",
+  "name": "Slide and coverslip",
+  "category": "Lab_Equipment",
+  "tags": [
+   "microscope slide",
+   "coverslip",
+   "glass slide",
+   "specimen",
+   "histology slide"
+  ]
+ },
+ {
+  "file": "Lab_Equipment/cuvette.svg",
+  "name": "Cuvette",
+  "category": "Lab_Equipment",
+  "tags": [
+   "spectrophotometer cuvette",
+   "cell",
+   "absorbance",
+   "od600",
+   "nanodrop"
+  ]
+ },
+ {
+  "file": "Lab_Equipment/mortar-and-pestle.svg",
+  "name": "Mortar and pestle",
+  "category": "Lab_Equipment",
+  "tags": [
+   "grind",
+   "homogenize",
+   "mortar",
+   "pestle",
+   "tissue disruption"
+  ]
+ },
+ {
+  "file": "Lab_Equipment/bunsen-burner.svg",
+  "name": "Bunsen burner",
+  "category": "Lab_Equipment",
+  "tags": [
+   "burner",
+   "flame",
+   "sterile technique",
+   "gas burner",
+   "heat"
+  ]
+ },
+ {
+  "file": "Lab_Equipment/freezer-minus-80.svg",
+  "name": "-80 freezer",
+  "category": "Lab_Equipment",
+  "tags": [
+   "ultra-low freezer",
+   "minus 80",
+   "freezer",
+   "cold storage",
+   "sample storage",
+   "ult"
+  ]
+ },
+ {
+  "file": "Lab_Equipment/liquid-nitrogen-dewar.svg",
+  "name": "Liquid nitrogen dewar",
+  "category": "Lab_Equipment",
+  "tags": [
+   "ln2",
+   "dewar",
+   "cryogenic",
+   "liquid nitrogen",
+   "cryostorage",
+   "tank"
+  ]
+ },
+ {
+  "file": "Organisms/mouse.svg",
+  "name": "Laboratory mouse",
+  "category": "Organisms",
+  "tags": [
+   "mouse",
+   "mus musculus",
+   "rodent",
+   "animal model",
+   "in vivo",
+   "murine"
+  ]
+ },
+ {
+  "file": "Organisms/rat.svg",
+  "name": "Laboratory rat",
+  "category": "Organisms",
+  "tags": [
+   "rat",
+   "rattus norvegicus",
+   "rodent",
+   "animal model",
+   "in vivo"
+  ]
+ },
+ {
+  "file": "Organisms/zebrafish.svg",
+  "name": "Zebrafish",
+  "category": "Organisms",
+  "tags": [
+   "danio rerio",
+   "fish",
+   "zebrafish",
+   "aquatic model"
+  ]
+ },
+ {
+  "file": "Organisms/fruit-fly.svg",
+  "name": "Fruit fly (Drosophila)",
+  "category": "Organisms",
+  "tags": [
+   "drosophila",
+   "drosophila melanogaster",
+   "fly",
+   "insect",
+   "fruit fly"
+  ]
+ },
+ {
+  "file": "Organisms/c-elegans.svg",
+  "name": "C. elegans",
+  "category": "Organisms",
+  "tags": [
+   "caenorhabditis elegans",
+   "nematode",
+   "worm",
+   "roundworm",
+   "c elegans"
+  ]
+ },
+ {
+  "file": "Organisms/arabidopsis.svg",
+  "name": "Arabidopsis plant",
+  "category": "Organisms",
+  "tags": [
+   "arabidopsis thaliana",
+   "thale cress",
+   "plant",
+   "model plant",
+   "rosette"
+  ]
+ },
+ {
+  "file": "Organisms/budding-yeast.svg",
+  "name": "Budding yeast",
+  "category": "Organisms",
+  "tags": [
+   "saccharomyces cerevisiae",
+   "yeast",
+   "fungi",
+   "budding",
+   "s cerevisiae"
+  ]
+ },
+ {
+  "file": "Organisms/xenopus-frog.svg",
+  "name": "Frog (Xenopus)",
+  "category": "Organisms",
+  "tags": [
+   "xenopus laevis",
+   "frog",
+   "amphibian",
+   "xenopus",
+   "tadpole"
+  ]
+ },
+ {
+  "file": "Organisms/chicken-egg.svg",
+  "name": "Chicken egg",
+  "category": "Organisms",
+  "tags": [
+   "egg",
+   "chick embryo",
+   "embryonated egg",
+   "ovum",
+   "poultry"
+  ]
+ },
+ {
+  "file": "Organisms/rabbit.svg",
+  "name": "Rabbit",
+  "category": "Organisms",
+  "tags": [
+   "rabbit",
+   "bunny",
+   "oryctolagus",
+   "antibody production",
+   "animal"
+  ]
+ },
+ {
+  "file": "Organisms/pig.svg",
+  "name": "Pig",
+  "category": "Organisms",
+  "tags": [
+   "pig",
+   "swine",
+   "porcine",
+   "sus scrofa",
+   "livestock",
+   "minipig"
+  ]
+ },
+ {
+  "file": "Organisms/macaque.svg",
+  "name": "Monkey (macaque)",
+  "category": "Organisms",
+  "tags": [
+   "macaque",
+   "monkey",
+   "primate",
+   "rhesus",
+   "non-human primate",
+   "nhp"
+  ]
+ },
+ {
+  "file": "Organisms/dog.svg",
+  "name": "Dog",
+  "category": "Organisms",
+  "tags": [
+   "dog",
+   "canine",
+   "beagle",
+   "canis familiaris",
+   "animal"
+  ]
+ },
+ {
+  "file": "Organisms/cow.svg",
+  "name": "Cow",
+  "category": "Organisms",
+  "tags": [
+   "cow",
+   "cattle",
+   "bovine",
+   "bos taurus",
+   "livestock"
+  ]
+ },
+ {
+  "file": "Organisms/human-figure.svg",
+  "name": "Human figure",
+  "category": "Organisms",
+  "tags": [
+   "person",
+   "human",
+   "body",
+   "patient",
+   "subject",
+   "individual",
+   "people"
+  ]
+ },
+ {
+  "file": "Organisms/patient-in-bed.svg",
+  "name": "Patient in bed",
+  "category": "Organisms",
+  "tags": [
+   "patient",
+   "hospital bed",
+   "inpatient",
+   "clinic",
+   "hospital",
+   "clinical"
+  ]
+ },
+ {
+  "file": "Organisms/doctor.svg",
+  "name": "Doctor",
+  "category": "Organisms",
+  "tags": [
+   "physician",
+   "clinician",
+   "doctor",
+   "medical",
+   "healthcare",
+   "stethoscope"
+  ]
+ },
+ {
+  "file": "Organisms/scientist.svg",
+  "name": "Scientist at bench",
+  "category": "Organisms",
+  "tags": [
+   "researcher",
+   "scientist",
+   "lab worker",
+   "bench",
+   "experiment",
+   "person"
+  ]
+ },
+ {
+  "file": "Organisms/tree.svg",
+  "name": "Tree",
+  "category": "Organisms",
+  "tags": [
+   "tree",
+   "plant",
+   "forest",
+   "ecology",
+   "environment",
+   "phylogeny"
+  ]
+ },
+ {
+  "file": "Organisms/mosquito.svg",
+  "name": "Mosquito",
+  "category": "Organisms",
+  "tags": [
+   "aedes",
+   "anopheles",
+   "mosquito",
+   "vector",
+   "insect",
+   "malaria",
+   "dengue"
+  ]
+ },
+ {
+  "file": "Organisms/tick.svg",
+  "name": "Tick",
+  "category": "Organisms",
+  "tags": [
+   "tick",
+   "ixodes",
+   "lyme",
+   "arachnid",
+   "vector",
+   "parasite"
+  ]
+ },
+ {
+  "file": "Organisms/bat.svg",
+  "name": "Bat",
+  "category": "Organisms",
+  "tags": [
+   "bat",
+   "chiroptera",
+   "reservoir host",
+   "flying mammal",
+   "zoonosis"
+  ]
+ },
+ {
+  "file": "Organisms/bird.svg",
+  "name": "Bird",
+  "category": "Organisms",
+  "tags": [
+   "bird",
+   "avian",
+   "songbird",
+   "finch",
+   "animal"
+  ]
+ },
+ {
+  "file": "Anatomy/heart.svg",
+  "name": "Heart",
+  "category": "Anatomy",
+  "tags": [
+   "heart",
+   "cardiac",
+   "cardiovascular",
+   "organ",
+   "myocardium",
+   "cardiology"
+  ]
+ },
+ {
+  "file": "Anatomy/lungs.svg",
+  "name": "Lungs",
+  "category": "Anatomy",
+  "tags": [
+   "lungs",
+   "lung",
+   "respiratory",
+   "pulmonary",
+   "trachea",
+   "bronchi",
+   "organ"
+  ]
+ },
+ {
+  "file": "Anatomy/liver.svg",
+  "name": "Liver",
+  "category": "Anatomy",
+  "tags": [
+   "liver",
+   "hepatic",
+   "gallbladder",
+   "organ",
+   "hepatocyte",
+   "digestive"
+  ]
+ },
+ {
+  "file": "Anatomy/kidney.svg",
+  "name": "Kidney",
+  "category": "Anatomy",
+  "tags": [
+   "kidney",
+   "renal",
+   "nephron",
+   "ureter",
+   "organ",
+   "nephrology"
+  ]
+ },
+ {
+  "file": "Anatomy/brain.svg",
+  "name": "Brain",
+  "category": "Anatomy",
+  "tags": [
+   "brain",
+   "cerebrum",
+   "neuroscience",
+   "nervous system",
+   "cns",
+   "neurology",
+   "organ"
+  ]
+ },
+ {
+  "file": "Anatomy/stomach.svg",
+  "name": "Stomach",
+  "category": "Anatomy",
+  "tags": [
+   "stomach",
+   "gastric",
+   "digestive",
+   "gi tract",
+   "organ",
+   "esophagus"
+  ]
+ },
+ {
+  "file": "Anatomy/small-intestine.svg",
+  "name": "Small intestine",
+  "category": "Anatomy",
+  "tags": [
+   "small intestine",
+   "bowel",
+   "gut",
+   "ileum",
+   "jejunum",
+   "digestive",
+   "gi tract"
+  ]
+ },
+ {
+  "file": "Anatomy/colon.svg",
+  "name": "Colon (large intestine)",
+  "category": "Anatomy",
+  "tags": [
+   "colon",
+   "large intestine",
+   "bowel",
+   "gut microbiome",
+   "rectum",
+   "digestive",
+   "gi tract"
+  ]
+ },
+ {
+  "file": "Anatomy/pancreas.svg",
+  "name": "Pancreas",
+  "category": "Anatomy",
+  "tags": [
+   "pancreas",
+   "pancreatic",
+   "islets",
+   "insulin",
+   "diabetes",
+   "organ",
+   "endocrine"
+  ]
+ },
+ {
+  "file": "Anatomy/spleen.svg",
+  "name": "Spleen",
+  "category": "Anatomy",
+  "tags": [
+   "spleen",
+   "splenic",
+   "lymphoid organ",
+   "immune",
+   "organ"
+  ]
+ },
+ {
+  "file": "Anatomy/bladder.svg",
+  "name": "Bladder",
+  "category": "Anatomy",
+  "tags": [
+   "bladder",
+   "urinary",
+   "urology",
+   "urine",
+   "organ",
+   "ureter"
+  ]
+ },
+ {
+  "file": "Anatomy/thyroid.svg",
+  "name": "Thyroid",
+  "category": "Anatomy",
+  "tags": [
+   "thyroid",
+   "endocrine",
+   "gland",
+   "neck",
+   "trachea",
+   "hormone"
+  ]
+ },
+ {
+  "file": "Anatomy/skin-cross-section.svg",
+  "name": "Skin cross-section",
+  "category": "Anatomy",
+  "tags": [
+   "skin",
+   "epidermis",
+   "dermis",
+   "hypodermis",
+   "hair follicle",
+   "dermatology",
+   "layers",
+   "tissue"
+  ]
+ },
+ {
+  "file": "Anatomy/bone.svg",
+  "name": "Bone (long bone)",
+  "category": "Anatomy",
+  "tags": [
+   "bone",
+   "femur",
+   "skeleton",
+   "skeletal",
+   "osteology",
+   "humerus"
+  ]
+ },
+ {
+  "file": "Anatomy/knee-joint.svg",
+  "name": "Knee joint",
+  "category": "Anatomy",
+  "tags": [
+   "knee",
+   "joint",
+   "cartilage",
+   "femur",
+   "tibia",
+   "patella",
+   "arthritis",
+   "orthopedics"
+  ]
+ },
+ {
+  "file": "Anatomy/eye.svg",
+  "name": "Eye",
+  "category": "Anatomy",
+  "tags": [
+   "eye",
+   "eyeball",
+   "ocular",
+   "retina",
+   "lens",
+   "vision",
+   "ophthalmology"
+  ]
+ },
+ {
+  "file": "Anatomy/ear.svg",
+  "name": "Ear",
+  "category": "Anatomy",
+  "tags": [
+   "ear",
+   "pinna",
+   "auricle",
+   "hearing",
+   "auditory",
+   "otology"
+  ]
+ },
+ {
+  "file": "Anatomy/tooth.svg",
+  "name": "Tooth",
+  "category": "Anatomy",
+  "tags": [
+   "tooth",
+   "molar",
+   "dental",
+   "teeth",
+   "enamel",
+   "dentistry",
+   "oral"
+  ]
+ },
+ {
+  "file": "Anatomy/artery-cross-section.svg",
+  "name": "Artery (cross-section)",
+  "category": "Anatomy",
+  "tags": [
+   "artery",
+   "blood vessel",
+   "vascular",
+   "lumen",
+   "endothelium",
+   "tunica",
+   "cardiovascular"
+  ]
+ },
+ {
+  "file": "Anatomy/capillary-bed.svg",
+  "name": "Capillary bed",
+  "category": "Anatomy",
+  "tags": [
+   "capillary",
+   "capillaries",
+   "microcirculation",
+   "arteriole",
+   "venule",
+   "blood vessel",
+   "vascular"
+  ]
+ },
+ {
+  "file": "Anatomy/lymph-node.svg",
+  "name": "Lymph node",
+  "category": "Anatomy",
+  "tags": [
+   "lymph node",
+   "lymphatic",
+   "immune",
+   "germinal center",
+   "follicle",
+   "lymphoid"
+  ]
+ },
+ {
+  "file": "Anatomy/muscle.svg",
+  "name": "Muscle bundle",
+  "category": "Anatomy",
+  "tags": [
+   "muscle",
+   "skeletal muscle",
+   "fascicle",
+   "myofiber",
+   "tendon",
+   "tissue"
+  ]
+ },
+ {
+  "file": "Anatomy/uterus.svg",
+  "name": "Uterus",
+  "category": "Anatomy",
+  "tags": [
+   "uterus",
+   "female reproductive",
+   "womb",
+   "fallopian tube",
+   "ovary",
+   "gynecology",
+   "reproductive"
+  ]
+ },
+ {
+  "file": "Anatomy/ovary.svg",
+  "name": "Ovary",
+  "category": "Anatomy",
+  "tags": [
+   "ovary",
+   "follicle",
+   "oocyte",
+   "corpus luteum",
+   "female reproductive",
+   "ovarian"
+  ]
+ },
+ {
+  "file": "Anatomy/testis.svg",
+  "name": "Testis",
+  "category": "Anatomy",
+  "tags": [
+   "testis",
+   "testicle",
+   "testes",
+   "epididymis",
+   "male reproductive",
+   "sperm"
+  ]
+ },
+ {
+  "file": "Anatomy/placenta.svg",
+  "name": "Placenta",
+  "category": "Anatomy",
+  "tags": [
+   "placenta",
+   "umbilical cord",
+   "pregnancy",
+   "fetal",
+   "maternal",
+   "obstetrics"
+  ]
+ },
+ {
+  "file": "Anatomy/spinal-cord.svg",
+  "name": "Spinal cord (cross-section)",
+  "category": "Anatomy",
+  "tags": [
+   "spinal cord",
+   "cns",
+   "gray matter",
+   "white matter",
+   "nerve roots",
+   "neuroscience",
+   "spine"
+  ]
+ },
+ {
+  "file": "Anatomy/human-body-organs.svg",
+  "name": "Human body with organs",
+  "category": "Anatomy",
+  "tags": [
+   "body",
+   "anatomy",
+   "organs",
+   "human",
+   "systemic",
+   "whole body"
+  ]
+ },
+ {
+  "file": "Anatomy/tumor.svg",
+  "name": "Tumor mass",
+  "category": "Anatomy",
+  "tags": [
+   "tumor",
+   "cancer",
+   "neoplasm",
+   "oncology",
+   "malignancy",
+   "mass",
+   "angiogenesis"
+  ]
+ },
+ {
+  "file": "Anatomy/breast.svg",
+  "name": "Breast",
+  "category": "Anatomy",
+  "tags": [
+   "breast",
+   "mammary gland",
+   "lobules",
+   "ducts",
+   "breast cancer",
+   "oncology"
+  ]
+ },
+ {
+  "file": "Data_Computing/bar-chart.svg",
+  "name": "Bar chart",
+  "category": "Data_Computing",
+  "tags": [
+   "bar plot",
+   "bar graph",
+   "chart",
+   "barplot",
+   "column chart"
+  ]
+ },
+ {
+  "file": "Data_Computing/line-chart.svg",
+  "name": "Line chart",
+  "category": "Data_Computing",
+  "tags": [
+   "line plot",
+   "time series",
+   "line graph",
+   "trend",
+   "chart"
+  ]
+ },
+ {
+  "file": "Data_Computing/scatter-plot.svg",
+  "name": "Scatter plot",
+  "category": "Data_Computing",
+  "tags": [
+   "scatter",
+   "correlation",
+   "regression",
+   "dot plot",
+   "xy plot"
+  ]
+ },
+ {
+  "file": "Data_Computing/heatmap.svg",
+  "name": "Heatmap",
+  "category": "Data_Computing",
+  "tags": [
+   "heat map",
+   "clustering",
+   "expression matrix",
+   "dendrogram",
+   "clustered heatmap"
+  ]
+ },
+ {
+  "file": "Data_Computing/volcano-plot.svg",
+  "name": "Volcano plot",
+  "category": "Data_Computing",
+  "tags": [
+   "volcano",
+   "differential expression",
+   "fold change",
+   "p-value",
+   "deg",
+   "rna-seq"
+  ]
+ },
+ {
+  "file": "Data_Computing/umap-clusters.svg",
+  "name": "UMAP / t-SNE clusters",
+  "category": "Data_Computing",
+  "tags": [
+   "umap",
+   "tsne",
+   "t-sne",
+   "clusters",
+   "single-cell",
+   "dimensionality reduction",
+   "embedding",
+   "scrna-seq"
+  ]
+ },
+ {
+  "file": "Data_Computing/phylogenetic-tree.svg",
+  "name": "Phylogenetic tree",
+  "category": "Data_Computing",
+  "tags": [
+   "phylogeny",
+   "dendrogram",
+   "evolution",
+   "tree",
+   "cladogram",
+   "taxonomy"
+  ]
+ },
+ {
+  "file": "Data_Computing/network-graph.svg",
+  "name": "Network graph",
+  "category": "Data_Computing",
+  "tags": [
+   "network",
+   "graph",
+   "interactome",
+   "nodes",
+   "edges",
+   "pathway",
+   "protein interaction"
+  ]
+ },
+ {
+  "file": "Data_Computing/venn-diagram.svg",
+  "name": "Venn diagram",
+  "category": "Data_Computing",
+  "tags": [
+   "venn",
+   "overlap",
+   "intersection",
+   "sets",
+   "comparison"
+  ]
+ },
+ {
+  "file": "Data_Computing/box-plot.svg",
+  "name": "Box plot",
+  "category": "Data_Computing",
+  "tags": [
+   "boxplot",
+   "box and whisker",
+   "distribution",
+   "quartiles",
+   "statistics"
+  ]
+ },
+ {
+  "file": "Data_Computing/histogram.svg",
+  "name": "Histogram",
+  "category": "Data_Computing",
+  "tags": [
+   "histogram",
+   "distribution",
+   "frequency",
+   "density",
+   "statistics"
+  ]
+ },
+ {
+  "file": "Data_Computing/sequence-reads.svg",
+  "name": "Sequence reads",
+  "category": "Data_Computing",
+  "tags": [
+   "reads",
+   "ngs",
+   "sequencing reads",
+   "alignment",
+   "pileup",
+   "fastq",
+   "dna sequence"
+  ]
+ },
+ {
+  "file": "Data_Computing/genome-browser.svg",
+  "name": "Genome browser track",
+  "category": "Data_Computing",
+  "tags": [
+   "genome browser",
+   "igv",
+   "ucsc",
+   "track",
+   "coverage",
+   "annotation",
+   "locus",
+   "chip-seq"
+  ]
+ },
+ {
+  "file": "Data_Computing/database.svg",
+  "name": "Database",
+  "category": "Data_Computing",
+  "tags": [
+   "database",
+   "db",
+   "storage",
+   "sql",
+   "data repository",
+   "server"
+  ]
+ },
+ {
+  "file": "Data_Computing/cloud.svg",
+  "name": "Cloud",
+  "category": "Data_Computing",
+  "tags": [
+   "cloud",
+   "cloud computing",
+   "aws",
+   "storage",
+   "online"
+  ]
+ },
+ {
+  "file": "Data_Computing/document.svg",
+  "name": "Document",
+  "category": "Data_Computing",
+  "tags": [
+   "document",
+   "file",
+   "paper",
+   "report",
+   "manuscript",
+   "text"
+  ]
+ },
+ {
+  "file": "Data_Computing/spreadsheet.svg",
+  "name": "Spreadsheet",
+  "category": "Data_Computing",
+  "tags": [
+   "spreadsheet",
+   "table",
+   "excel",
+   "csv",
+   "data table",
+   "tsv"
+  ]
+ },
+ {
+  "file": "Data_Computing/code-window.svg",
+  "name": "Code window",
+  "category": "Data_Computing",
+  "tags": [
+   "code",
+   "script",
+   "programming",
+   "terminal",
+   "software",
+   "python",
+   "r"
+  ]
+ },
+ {
+  "file": "Data_Computing/neural-network.svg",
+  "name": "Neural network",
+  "category": "Data_Computing",
+  "tags": [
+   "neural network",
+   "deep learning",
+   "machine learning",
+   "ai",
+   "artificial intelligence",
+   "perceptron",
+   "model"
+  ]
+ },
+ {
+  "file": "Data_Computing/gear.svg",
+  "name": "Gear",
+  "category": "Data_Computing",
+  "tags": [
+   "gear",
+   "settings",
+   "cog",
+   "processing",
+   "pipeline",
+   "workflow",
+   "method"
+  ]
+ },
+ {
+  "file": "Data_Computing/magnifying-glass.svg",
+  "name": "Magnifying glass",
+  "category": "Data_Computing",
+  "tags": [
+   "search",
+   "zoom",
+   "magnify",
+   "inspect",
+   "find",
+   "detail"
+  ]
+ },
+ {
+  "file": "Data_Computing/checkmark-badge.svg",
+  "name": "Checkmark badge",
+  "category": "Data_Computing",
+  "tags": [
+   "check",
+   "verified",
+   "success",
+   "validated",
+   "approved",
+   "done",
+   "pass"
+  ]
+ },
+ {
+  "file": "Data_Computing/warning-triangle.svg",
+  "name": "Warning triangle",
+  "category": "Data_Computing",
+  "tags": [
+   "warning",
+   "caution",
+   "alert",
+   "hazard",
+   "danger",
+   "attention"
+  ]
+ },
+ {
+  "file": "Data_Computing/clock.svg",
+  "name": "Clock",
+  "category": "Data_Computing",
+  "tags": [
+   "time",
+   "clock",
+   "timepoint",
+   "duration",
+   "hours",
+   "timer",
+   "incubation time"
+  ]
+ },
+ {
+  "file": "Data_Computing/calendar.svg",
+  "name": "Calendar",
+  "category": "Data_Computing",
+  "tags": [
+   "calendar",
+   "date",
+   "schedule",
+   "day",
+   "timeline",
+   "time course"
+  ]
+ },
+ {
+  "file": "Data_Computing/arrow-cycle.svg",
+  "name": "Process cycle",
+  "category": "Data_Computing",
+  "tags": [
+   "cycle",
+   "recycle",
+   "loop",
+   "iteration",
+   "process",
+   "circular arrows",
+   "workflow"
+  ]
+ },
+ {
+  "file": "Data_Computing/funnel.svg",
+  "name": "Funnel",
+  "category": "Data_Computing",
+  "tags": [
+   "funnel",
+   "filter",
+   "filtering",
+   "selection",
+   "pipeline",
+   "enrichment"
+  ]
+ },
+ {
+  "file": "Data_Computing/lightbulb.svg",
+  "name": "Lightbulb",
+  "category": "Data_Computing",
+  "tags": [
+   "idea",
+   "lightbulb",
+   "insight",
+   "hypothesis",
+   "innovation",
+   "discovery"
+  ]
+ },
+ {
+  "file": "Data_Computing/target.svg",
+  "name": "Target",
+  "category": "Data_Computing",
+  "tags": [
+   "target",
+   "goal",
+   "aim",
+   "bullseye",
+   "objective",
+   "drug target",
+   "precision"
+  ]
+ }
+]

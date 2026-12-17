@@ -1,0 +1,1497 @@
+[
+ {
+  "file": "Cells/adipocyte.svg",
+  "name": "Adipocyte",
+  "category": "Cells",
+  "tags": [
+   "fat cell",
+   "lipid droplet",
+   "adipose tissue",
+   "white fat"
+  ]
+ },
+ {
+  "file": "Cells/animal-cell.svg",
+  "name": "Animal cell",
+  "category": "Cells",
+  "tags": [
+   "eukaryotic cell",
+   "cell cutaway",
+   "cytoplasm",
+   "organelles",
+   "mammalian cell"
+  ]
+ },
+ {
+  "file": "Cells/apoptotic-cell.svg",
+  "name": "Apoptotic cell",
+  "category": "Cells",
+  "tags": [
+   "apoptosis",
+   "cell death",
+   "blebbing",
+   "apoptotic bodies",
+   "programmed cell death"
+  ]
+ },
+ {
+  "file": "Cells/astrocyte.svg",
+  "name": "Astrocyte",
+  "category": "Cells",
+  "tags": [
+   "glia",
+   "glial cell",
+   "astroglia",
+   "brain",
+   "CNS"
+  ]
+ },
+ {
+  "file": "Cells/blastocyst.svg",
+  "name": "Blastocyst",
+  "category": "Cells",
+  "tags": [
+   "embryo",
+   "inner cell mass",
+   "trophectoderm",
+   "blastocoel",
+   "implantation"
+  ]
+ },
+ {
+  "file": "Cells/cancer-cell.svg",
+  "name": "Cancer cell",
+  "category": "Cells",
+  "tags": [
+   "tumor cell",
+   "malignant",
+   "oncology",
+   "neoplastic",
+   "carcinoma"
+  ]
+ },
+ {
+  "file": "Cells/cell-round.svg",
+  "name": "Cell (simple)",
+  "category": "Cells",
+  "tags": [
+   "cell",
+   "round cell",
+   "generic cell",
+   "eukaryotic"
+  ]
+ },
+ {
+  "file": "Cells/cuboidal-epithelium.svg",
+  "name": "Cuboidal epithelium",
+  "category": "Cells",
+  "tags": [
+   "epithelium",
+   "tissue",
+   "epithelial sheet",
+   "basement membrane",
+   "monolayer"
+  ]
+ },
+ {
+  "file": "Cells/dividing-cell.svg",
+  "name": "Dividing cell (mitosis)",
+  "category": "Cells",
+  "tags": [
+   "mitosis",
+   "cell division",
+   "anaphase",
+   "cytokinesis",
+   "proliferation",
+   "spindle"
+  ]
+ },
+ {
+  "file": "Cells/embryo-2-cell.svg",
+  "name": "Embryo (2-cell)",
+  "category": "Cells",
+  "tags": [
+   "zygote",
+   "cleavage",
+   "blastomere",
+   "early embryo",
+   "IVF"
+  ]
+ },
+ {
+  "file": "Cells/embryo-4-cell.svg",
+  "name": "Embryo (4-cell)",
+  "category": "Cells",
+  "tags": [
+   "cleavage",
+   "blastomere",
+   "early embryo",
+   "IVF"
+  ]
+ },
+ {
+  "file": "Cells/epithelial-cell-columnar.svg",
+  "name": "Columnar epithelial cell",
+  "category": "Cells",
+  "tags": [
+   "epithelium",
+   "enterocyte",
+   "microvilli",
+   "polarized cell",
+   "intestinal"
+  ]
+ },
+ {
+  "file": "Cells/fibroblast.svg",
+  "name": "Fibroblast",
+  "category": "Cells",
+  "tags": [
+   "connective tissue",
+   "spindle cell",
+   "stromal cell",
+   "mesenchymal"
+  ]
+ },
+ {
+  "file": "Cells/microglia.svg",
+  "name": "Microglia",
+  "category": "Cells",
+  "tags": [
+   "glia",
+   "brain macrophage",
+   "ramified microglia",
+   "CNS immune"
+  ]
+ },
+ {
+  "file": "Cells/morula.svg",
+  "name": "Morula",
+  "category": "Cells",
+  "tags": [
+   "embryo",
+   "compaction",
+   "blastomeres",
+   "preimplantation"
+  ]
+ },
+ {
+  "file": "Cells/muscle-cell.svg",
+  "name": "Muscle cell (myotube)",
+  "category": "Cells",
+  "tags": [
+   "myotube",
+   "myocyte",
+   "muscle fiber",
+   "skeletal muscle",
+   "striated"
+  ]
+ },
+ {
+  "file": "Cells/neuron.svg",
+  "name": "Neuron",
+  "category": "Cells",
+  "tags": [
+   "nerve cell",
+   "axon",
+   "dendrite",
+   "myelin",
+   "brain",
+   "neural"
+  ]
+ },
+ {
+  "file": "Cells/oocyte.svg",
+  "name": "Oocyte (egg)",
+  "category": "Cells",
+  "tags": [
+   "egg",
+   "ovum",
+   "female gamete",
+   "zona pellucida",
+   "corona radiata",
+   "fertilization"
+  ]
+ },
+ {
+  "file": "Cells/organoid.svg",
+  "name": "Organoid",
+  "category": "Cells",
+  "tags": [
+   "intestinal organoid",
+   "mini-organ",
+   "3D culture",
+   "crypt",
+   "lumen"
+  ]
+ },
+ {
+  "file": "Cells/plant-cell.svg",
+  "name": "Plant cell",
+  "category": "Cells",
+  "tags": [
+   "cell wall",
+   "vacuole",
+   "chloroplast",
+   "plant"
+  ]
+ },
+ {
+  "file": "Cells/platelet.svg",
+  "name": "Platelet",
+  "category": "Cells",
+  "tags": [
+   "thrombocyte",
+   "blood",
+   "clotting",
+   "coagulation",
+   "granules"
+  ]
+ },
+ {
+  "file": "Cells/red-blood-cell-side.svg",
+  "name": "Red blood cell (side)",
+  "category": "Cells",
+  "tags": [
+   "erythrocyte",
+   "RBC",
+   "blood",
+   "biconcave",
+   "profile"
+  ]
+ },
+ {
+  "file": "Cells/red-blood-cell.svg",
+  "name": "Red blood cell (front)",
+  "category": "Cells",
+  "tags": [
+   "erythrocyte",
+   "RBC",
+   "blood",
+   "biconcave disc"
+  ]
+ },
+ {
+  "file": "Cells/sperm.svg",
+  "name": "Sperm cell",
+  "category": "Cells",
+  "tags": [
+   "spermatozoon",
+   "male gamete",
+   "fertilization",
+   "reproduction",
+   "flagellum"
+  ]
+ },
+ {
+  "file": "Cells/spheroid.svg",
+  "name": "Spheroid",
+  "category": "Cells",
+  "tags": [
+   "tumor spheroid",
+   "3D culture",
+   "cell aggregate",
+   "necrotic core"
+  ]
+ },
+ {
+  "file": "Cells/stem-cell.svg",
+  "name": "Stem cell",
+  "category": "Cells",
+  "tags": [
+   "pluripotent",
+   "iPSC",
+   "ESC",
+   "progenitor",
+   "undifferentiated"
+  ]
+ },
+ {
+  "file": "Immune/antibody-igg.svg",
+  "name": "Antibody (IgG)",
+  "category": "Immune",
+  "tags": [
+   "immunoglobulin",
+   "IgG",
+   "antibody",
+   "Y-shaped",
+   "heavy chain",
+   "light chain",
+   "Fab",
+   "Fc"
+  ]
+ },
+ {
+  "file": "Immune/antibody-igm.svg",
+  "name": "Antibody (IgM pentamer)",
+  "category": "Immune",
+  "tags": [
+   "immunoglobulin M",
+   "IgM",
+   "pentamer",
+   "J chain",
+   "antibody"
+  ]
+ },
+ {
+  "file": "Immune/antigen.svg",
+  "name": "Antigen",
+  "category": "Immune",
+  "tags": [
+   "epitope",
+   "immunogen",
+   "foreign protein",
+   "target"
+  ]
+ },
+ {
+  "file": "Immune/b-cell.svg",
+  "name": "B cell",
+  "category": "Immune",
+  "tags": [
+   "B lymphocyte",
+   "lymphocyte",
+   "BCR",
+   "humoral immunity",
+   "adaptive immunity"
+  ]
+ },
+ {
+  "file": "Immune/car-t-cell.svg",
+  "name": "CAR-T cell",
+  "category": "Immune",
+  "tags": [
+   "chimeric antigen receptor",
+   "CAR T",
+   "cell therapy",
+   "immunotherapy",
+   "engineered T cell",
+   "scFv"
+  ]
+ },
+ {
+  "file": "Immune/complement-c1q.svg",
+  "name": "Complement C1q",
+  "category": "Immune",
+  "tags": [
+   "complement",
+   "C1q",
+   "classical pathway",
+   "innate immunity",
+   "bouquet"
+  ]
+ },
+ {
+  "file": "Immune/cytokine.svg",
+  "name": "Cytokines",
+  "category": "Immune",
+  "tags": [
+   "interleukin",
+   "chemokine",
+   "interferon",
+   "signaling molecules",
+   "secreted factors"
+  ]
+ },
+ {
+  "file": "Immune/dendritic-cell.svg",
+  "name": "Dendritic cell",
+  "category": "Immune",
+  "tags": [
+   "DC",
+   "antigen presenting cell",
+   "APC",
+   "Langerhans cell",
+   "innate immunity"
+  ]
+ },
+ {
+  "file": "Immune/eosinophil.svg",
+  "name": "Eosinophil",
+  "category": "Immune",
+  "tags": [
+   "granulocyte",
+   "allergy",
+   "parasite defense",
+   "bilobed nucleus",
+   "myeloid"
+  ]
+ },
+ {
+  "file": "Immune/macrophage.svg",
+  "name": "Macrophage",
+  "category": "Immune",
+  "tags": [
+   "phagocyte",
+   "innate immunity",
+   "phagocytosis",
+   "myeloid",
+   "tissue macrophage"
+  ]
+ },
+ {
+  "file": "Immune/mast-cell.svg",
+  "name": "Mast cell",
+  "category": "Immune",
+  "tags": [
+   "histamine",
+   "allergy",
+   "degranulation",
+   "granules",
+   "IgE"
+  ]
+ },
+ {
+  "file": "Immune/mhc-class-i.svg",
+  "name": "MHC class I",
+  "category": "Immune",
+  "tags": [
+   "MHC-I",
+   "HLA-A",
+   "HLA-B",
+   "HLA-C",
+   "antigen presentation",
+   "beta-2 microglobulin",
+   "peptide-MHC"
+  ]
+ },
+ {
+  "file": "Immune/mhc-class-ii.svg",
+  "name": "MHC class II",
+  "category": "Immune",
+  "tags": [
+   "MHC-II",
+   "HLA-DR",
+   "antigen presentation",
+   "APC",
+   "CD4",
+   "peptide-MHC"
+  ]
+ },
+ {
+  "file": "Immune/monocyte.svg",
+  "name": "Monocyte",
+  "category": "Immune",
+  "tags": [
+   "myeloid",
+   "blood",
+   "kidney-shaped nucleus",
+   "innate immunity",
+   "PBMC"
+  ]
+ },
+ {
+  "file": "Immune/neutrophil.svg",
+  "name": "Neutrophil",
+  "category": "Immune",
+  "tags": [
+   "granulocyte",
+   "PMN",
+   "polymorphonuclear",
+   "innate immunity",
+   "myeloid"
+  ]
+ },
+ {
+  "file": "Immune/nk-cell.svg",
+  "name": "NK cell",
+  "category": "Immune",
+  "tags": [
+   "natural killer cell",
+   "innate lymphoid cell",
+   "cytotoxic",
+   "granules",
+   "innate immunity"
+  ]
+ },
+ {
+  "file": "Immune/plasma-cell.svg",
+  "name": "Plasma cell",
+  "category": "Immune",
+  "tags": [
+   "antibody secreting cell",
+   "plasmacyte",
+   "B cell",
+   "immunoglobulin secretion"
+  ]
+ },
+ {
+  "file": "Immune/t-cell.svg",
+  "name": "T cell",
+  "category": "Immune",
+  "tags": [
+   "T lymphocyte",
+   "CD4",
+   "CD8",
+   "lymphocyte",
+   "adaptive immunity",
+   "TCR"
+  ]
+ },
+ {
+  "file": "Immune/tcr.svg",
+  "name": "T cell receptor (TCR)",
+  "category": "Immune",
+  "tags": [
+   "TCR",
+   "alpha beta TCR",
+   "antigen receptor",
+   "T cell",
+   "membrane protein"
+  ]
+ },
+ {
+  "file": "Microbes/aav.svg",
+  "name": "AAV capsid",
+  "category": "Microbes",
+  "tags": [
+   "adeno-associated virus",
+   "AAV vector",
+   "gene therapy",
+   "capsid",
+   "parvovirus"
+  ]
+ },
+ {
+  "file": "Microbes/adenovirus.svg",
+  "name": "Adenovirus",
+  "category": "Microbes",
+  "tags": [
+   "adenoviral vector",
+   "icosahedral",
+   "penton fiber",
+   "gene therapy vector",
+   "DNA virus"
+  ]
+ },
+ {
+  "file": "Microbes/amoeba.svg",
+  "name": "Amoeba (protozoan)",
+  "category": "Microbes",
+  "tags": [
+   "protozoan",
+   "protist",
+   "pseudopodia",
+   "Amoeba proteus",
+   "Entamoeba"
+  ]
+ },
+ {
+  "file": "Microbes/archaea.svg",
+  "name": "Archaeon",
+  "category": "Microbes",
+  "tags": [
+   "archaea",
+   "archaeon",
+   "Sulfolobus",
+   "extremophile",
+   "prokaryote",
+   "S-layer"
+  ]
+ },
+ {
+  "file": "Microbes/bacillus.svg",
+  "name": "Rod bacterium (bacillus)",
+  "category": "Microbes",
+  "tags": [
+   "bacteria",
+   "bacillus",
+   "rod-shaped",
+   "prokaryote",
+   "flagella",
+   "microbe"
+  ]
+ },
+ {
+  "file": "Microbes/bacteriophage.svg",
+  "name": "Bacteriophage (T4)",
+  "category": "Microbes",
+  "tags": [
+   "phage",
+   "T4",
+   "bacterial virus",
+   "tail fibers",
+   "phage therapy"
+  ]
+ },
+ {
+  "file": "Microbes/biofilm.svg",
+  "name": "Biofilm",
+  "category": "Microbes",
+  "tags": [
+   "bacterial community",
+   "EPS matrix",
+   "extracellular polymeric substance",
+   "surface colonization"
+  ]
+ },
+ {
+  "file": "Microbes/coccus.svg",
+  "name": "Coccus",
+  "category": "Microbes",
+  "tags": [
+   "bacteria",
+   "coccus",
+   "spherical bacterium",
+   "prokaryote"
+  ]
+ },
+ {
+  "file": "Microbes/coronavirus.svg",
+  "name": "Coronavirus",
+  "category": "Microbes",
+  "tags": [
+   "SARS-CoV-2",
+   "COVID-19",
+   "spike protein",
+   "virion",
+   "betacoronavirus"
+  ]
+ },
+ {
+  "file": "Microbes/diatom.svg",
+  "name": "Diatom",
+  "category": "Microbes",
+  "tags": [
+   "algae",
+   "phytoplankton",
+   "frustule",
+   "centric diatom",
+   "silica"
+  ]
+ },
+ {
+  "file": "Microbes/diplococcus.svg",
+  "name": "Diplococcus",
+  "category": "Microbes",
+  "tags": [
+   "bacteria",
+   "diplococci",
+   "Neisseria",
+   "pneumococcus",
+   "paired cocci"
+  ]
+ },
+ {
+  "file": "Microbes/e-coli.svg",
+  "name": "E. coli (with pili)",
+  "category": "Microbes",
+  "tags": [
+   "Escherichia coli",
+   "bacteria",
+   "pili",
+   "fimbriae",
+   "Gram-negative",
+   "rod"
+  ]
+ },
+ {
+  "file": "Microbes/fungal-hyphae.svg",
+  "name": "Fungal hyphae",
+  "category": "Microbes",
+  "tags": [
+   "mycelium",
+   "fungi",
+   "filamentous fungus",
+   "mold",
+   "septate hyphae",
+   "Aspergillus"
+  ]
+ },
+ {
+  "file": "Microbes/hiv.svg",
+  "name": "HIV virion",
+  "category": "Microbes",
+  "tags": [
+   "HIV-1",
+   "retrovirus",
+   "lentivirus",
+   "conical capsid",
+   "gp120",
+   "AIDS"
+  ]
+ },
+ {
+  "file": "Microbes/influenza-virus.svg",
+  "name": "Influenza virion",
+  "category": "Microbes",
+  "tags": [
+   "flu",
+   "influenza A",
+   "hemagglutinin",
+   "neuraminidase",
+   "HA",
+   "NA",
+   "orthomyxovirus"
+  ]
+ },
+ {
+  "file": "Microbes/paramecium.svg",
+  "name": "Paramecium",
+  "category": "Microbes",
+  "tags": [
+   "ciliate",
+   "protozoan",
+   "protist",
+   "cilia",
+   "contractile vacuole"
+  ]
+ },
+ {
+  "file": "Microbes/plasmid.svg",
+  "name": "Plasmid",
+  "category": "Microbes",
+  "tags": [
+   "plasmid map",
+   "circular DNA",
+   "vector",
+   "cloning",
+   "expression vector",
+   "origin"
+  ]
+ },
+ {
+  "file": "Microbes/retrovirus.svg",
+  "name": "Retrovirus / lentiviral vector",
+  "category": "Microbes",
+  "tags": [
+   "lentivirus",
+   "retrovirus",
+   "lentiviral vector",
+   "viral vector",
+   "envelope",
+   "RNA genome"
+  ]
+ },
+ {
+  "file": "Microbes/spirillum.svg",
+  "name": "Spirillum",
+  "category": "Microbes",
+  "tags": [
+   "spiral bacterium",
+   "spirochete",
+   "helical bacteria",
+   "Helicobacter",
+   "Campylobacter"
+  ]
+ },
+ {
+  "file": "Microbes/staphylococcus.svg",
+  "name": "Staphylococcus (cluster)",
+  "category": "Microbes",
+  "tags": [
+   "bacteria",
+   "staphylococci",
+   "grape-like cluster",
+   "Gram-positive",
+   "MRSA"
+  ]
+ },
+ {
+  "file": "Microbes/streptococcus.svg",
+  "name": "Streptococcus (chain)",
+  "category": "Microbes",
+  "tags": [
+   "bacteria",
+   "streptococci",
+   "chain of cocci",
+   "Gram-positive"
+  ]
+ },
+ {
+  "file": "Microbes/virus.svg",
+  "name": "Virus (icosahedral)",
+  "category": "Microbes",
+  "tags": [
+   "virion",
+   "viral particle",
+   "icosahedral capsid",
+   "pathogen",
+   "virus"
+  ]
+ },
+ {
+  "file": "Microbes/yeast.svg",
+  "name": "Yeast (budding)",
+  "category": "Microbes",
+  "tags": [
+   "Saccharomyces",
+   "budding yeast",
+   "fungus",
+   "fungi",
+   "S. cerevisiae"
+  ]
+ },
+ {
+  "file": "Molecules/amino-acid.svg",
+  "name": "Amino acid (bead)",
+  "category": "Molecules",
+  "tags": [
+   "amino acid",
+   "residue",
+   "monomer",
+   "bead"
+  ]
+ },
+ {
+  "file": "Molecules/cas9.svg",
+  "name": "Cas9 with guide RNA",
+  "category": "Molecules",
+  "tags": [
+   "CRISPR",
+   "Cas9",
+   "sgRNA",
+   "guide RNA",
+   "genome editing",
+   "gene editing",
+   "nuclease"
+  ]
+ },
+ {
+  "file": "Molecules/chromosome.svg",
+  "name": "Chromosome",
+  "category": "Molecules",
+  "tags": [
+   "chromosome",
+   "sister chromatids",
+   "centromere",
+   "karyotype",
+   "metaphase chromosome",
+   "X-shaped"
+  ]
+ },
+ {
+  "file": "Molecules/dna-double-helix.svg",
+  "name": "DNA double helix",
+  "category": "Molecules",
+  "tags": [
+   "DNA",
+   "double helix",
+   "genome",
+   "nucleic acid",
+   "base pairs",
+   "genetics"
+  ]
+ },
+ {
+  "file": "Molecules/dna-segment.svg",
+  "name": "DNA segment (horizontal)",
+  "category": "Molecules",
+  "tags": [
+   "DNA",
+   "double helix",
+   "dsDNA",
+   "nucleic acid",
+   "base pairs"
+  ]
+ },
+ {
+  "file": "Molecules/enzyme.svg",
+  "name": "Enzyme with active site",
+  "category": "Molecules",
+  "tags": [
+   "enzyme",
+   "active site",
+   "substrate",
+   "catalysis",
+   "binding pocket",
+   "lock and key"
+  ]
+ },
+ {
+  "file": "Molecules/g-protein.svg",
+  "name": "Heterotrimeric G protein",
+  "category": "Molecules",
+  "tags": [
+   "G protein",
+   "G alpha",
+   "G beta gamma",
+   "heterotrimer",
+   "GTPase",
+   "signaling"
+  ]
+ },
+ {
+  "file": "Molecules/gene.svg",
+  "name": "Gene (exons and introns)",
+  "category": "Molecules",
+  "tags": [
+   "gene",
+   "exon",
+   "intron",
+   "promoter",
+   "gene structure",
+   "locus",
+   "transcription start site"
+  ]
+ },
+ {
+  "file": "Molecules/gpcr.svg",
+  "name": "GPCR (7-transmembrane receptor)",
+  "category": "Molecules",
+  "tags": [
+   "G protein-coupled receptor",
+   "GPCR",
+   "seven transmembrane",
+   "7TM",
+   "receptor",
+   "membrane protein"
+  ]
+ },
+ {
+  "file": "Molecules/histone-octamer.svg",
+  "name": "Histone octamer",
+  "category": "Molecules",
+  "tags": [
+   "histone",
+   "H2A",
+   "H2B",
+   "H3",
+   "H4",
+   "nucleosome core",
+   "epigenetics"
+  ]
+ },
+ {
+  "file": "Molecules/ion-channel.svg",
+  "name": "Ion channel",
+  "category": "Molecules",
+  "tags": [
+   "ion channel",
+   "pore",
+   "sodium channel",
+   "potassium channel",
+   "membrane protein",
+   "transport"
+  ]
+ },
+ {
+  "file": "Molecules/ligand.svg",
+  "name": "Ligand",
+  "category": "Molecules",
+  "tags": [
+   "ligand",
+   "agonist",
+   "hormone",
+   "growth factor",
+   "signal"
+  ]
+ },
+ {
+  "file": "Molecules/lipid-bilayer.svg",
+  "name": "Lipid bilayer",
+  "category": "Molecules",
+  "tags": [
+   "cell membrane",
+   "plasma membrane",
+   "phospholipid bilayer",
+   "membrane",
+   "lipids"
+  ]
+ },
+ {
+  "file": "Molecules/lipid-nanoparticle.svg",
+  "name": "Lipid nanoparticle (LNP)",
+  "category": "Molecules",
+  "tags": [
+   "LNP",
+   "lipid nanoparticle",
+   "mRNA vaccine",
+   "drug delivery",
+   "PEG lipid",
+   "ionizable lipid"
+  ]
+ },
+ {
+  "file": "Molecules/liposome.svg",
+  "name": "Liposome",
+  "category": "Molecules",
+  "tags": [
+   "liposome",
+   "lipid vesicle",
+   "drug delivery",
+   "bilayer vesicle",
+   "nanocarrier"
+  ]
+ },
+ {
+  "file": "Molecules/micelle.svg",
+  "name": "Micelle",
+  "category": "Molecules",
+  "tags": [
+   "micelle",
+   "detergent",
+   "surfactant",
+   "amphiphile",
+   "lipid assembly"
+  ]
+ },
+ {
+  "file": "Molecules/mrna.svg",
+  "name": "mRNA (5' cap and poly-A tail)",
+  "category": "Molecules",
+  "tags": [
+   "messenger RNA",
+   "mRNA",
+   "transcript",
+   "5 prime cap",
+   "poly-A tail",
+   "coding sequence",
+   "UTR"
+  ]
+ },
+ {
+  "file": "Molecules/nanoparticle.svg",
+  "name": "Nanoparticle",
+  "category": "Molecules",
+  "tags": [
+   "nanoparticle",
+   "gold nanoparticle",
+   "functionalized",
+   "drug delivery",
+   "nanomaterial"
+  ]
+ },
+ {
+  "file": "Molecules/nucleosome-chromatin.svg",
+  "name": "Chromatin (beads on a string)",
+  "category": "Molecules",
+  "tags": [
+   "nucleosome",
+   "chromatin",
+   "histone",
+   "beads on a string",
+   "epigenetics",
+   "linker DNA"
+  ]
+ },
+ {
+  "file": "Molecules/peptide-chain.svg",
+  "name": "Peptide chain",
+  "category": "Molecules",
+  "tags": [
+   "peptide",
+   "polypeptide",
+   "amino acid chain",
+   "primary structure",
+   "protein sequence"
+  ]
+ },
+ {
+  "file": "Molecules/phosphate.svg",
+  "name": "Phosphate group",
+  "category": "Molecules",
+  "tags": [
+   "phosphate",
+   "phosphorylation",
+   "PO4",
+   "post-translational modification"
+  ]
+ },
+ {
+  "file": "Molecules/phospholipid.svg",
+  "name": "Phospholipid",
+  "category": "Molecules",
+  "tags": [
+   "phospholipid",
+   "lipid",
+   "hydrophilic head",
+   "hydrophobic tail",
+   "amphipathic"
+  ]
+ },
+ {
+  "file": "Molecules/polymerase-on-dna.svg",
+  "name": "Polymerase on DNA",
+  "category": "Molecules",
+  "tags": [
+   "RNA polymerase",
+   "DNA polymerase",
+   "transcription",
+   "replication",
+   "nascent RNA"
+  ]
+ },
+ {
+  "file": "Molecules/polyubiquitin.svg",
+  "name": "Polyubiquitinated protein",
+  "category": "Molecules",
+  "tags": [
+   "polyubiquitin",
+   "ubiquitin chain",
+   "proteasomal degradation",
+   "K48"
+  ]
+ },
+ {
+  "file": "Molecules/protein.svg",
+  "name": "Protein (globular)",
+  "category": "Molecules",
+  "tags": [
+   "protein",
+   "globular protein",
+   "macromolecule",
+   "polypeptide",
+   "factor"
+  ]
+ },
+ {
+  "file": "Molecules/receptor-tyrosine-kinase.svg",
+  "name": "Receptor tyrosine kinase (RTK)",
+  "category": "Molecules",
+  "tags": [
+   "RTK",
+   "EGFR",
+   "receptor",
+   "kinase",
+   "dimer",
+   "phosphorylation",
+   "growth factor receptor"
+  ]
+ },
+ {
+  "file": "Molecules/ribosome-translating.svg",
+  "name": "Ribosome translating mRNA",
+  "category": "Molecules",
+  "tags": [
+   "translation",
+   "protein synthesis",
+   "ribosome",
+   "mRNA",
+   "nascent peptide",
+   "polysome"
+  ]
+ },
+ {
+  "file": "Molecules/rna-strand.svg",
+  "name": "RNA (single strand)",
+  "category": "Molecules",
+  "tags": [
+   "RNA",
+   "ssRNA",
+   "nucleic acid",
+   "transcript",
+   "bases"
+  ]
+ },
+ {
+  "file": "Molecules/sirna.svg",
+  "name": "siRNA duplex",
+  "category": "Molecules",
+  "tags": [
+   "siRNA",
+   "small interfering RNA",
+   "RNAi",
+   "dsRNA",
+   "gene silencing",
+   "overhang"
+  ]
+ },
+ {
+  "file": "Molecules/small-molecule.svg",
+  "name": "Small molecule (drug)",
+  "category": "Molecules",
+  "tags": [
+   "small molecule",
+   "compound",
+   "drug",
+   "benzene ring",
+   "chemical structure",
+   "inhibitor"
+  ]
+ },
+ {
+  "file": "Molecules/transporter.svg",
+  "name": "Membrane transporter",
+  "category": "Molecules",
+  "tags": [
+   "transporter",
+   "carrier protein",
+   "solute carrier",
+   "SLC",
+   "symporter",
+   "membrane protein"
+  ]
+ },
+ {
+  "file": "Molecules/trna.svg",
+  "name": "tRNA (cloverleaf)",
+  "category": "Molecules",
+  "tags": [
+   "transfer RNA",
+   "tRNA",
+   "anticodon",
+   "cloverleaf",
+   "translation"
+  ]
+ },
+ {
+  "file": "Molecules/ubiquitin.svg",
+  "name": "Ubiquitin",
+  "category": "Molecules",
+  "tags": [
+   "ubiquitin",
+   "ubiquitination",
+   "proteasome",
+   "degradation tag",
+   "post-translational modification"
+  ]
+ },
+ {
+  "file": "Organelles/actin-filament.svg",
+  "name": "Actin filament",
+  "category": "Organelles",
+  "tags": [
+   "F-actin",
+   "microfilament",
+   "cytoskeleton",
+   "G-actin",
+   "filament"
+  ]
+ },
+ {
+  "file": "Organelles/autophagosome.svg",
+  "name": "Autophagosome",
+  "category": "Organelles",
+  "tags": [
+   "autophagy",
+   "double membrane",
+   "mitophagy",
+   "LC3",
+   "degradation"
+  ]
+ },
+ {
+  "file": "Organelles/centrosome.svg",
+  "name": "Centrosome (centrioles)",
+  "category": "Organelles",
+  "tags": [
+   "centriole",
+   "centrosome",
+   "MTOC",
+   "microtubule organizing center",
+   "basal body",
+   "nine triplets"
+  ]
+ },
+ {
+  "file": "Organelles/chloroplast.svg",
+  "name": "Chloroplast",
+  "category": "Organelles",
+  "tags": [
+   "plastid",
+   "thylakoid",
+   "grana",
+   "photosynthesis",
+   "plant",
+   "stroma"
+  ]
+ },
+ {
+  "file": "Organelles/cilium.svg",
+  "name": "Cilium",
+  "category": "Organelles",
+  "tags": [
+   "primary cilium",
+   "motile cilium",
+   "flagellum",
+   "axoneme",
+   "basal body"
+  ]
+ },
+ {
+  "file": "Organelles/endosome.svg",
+  "name": "Endosome (multivesicular body)",
+  "category": "Organelles",
+  "tags": [
+   "endosome",
+   "MVB",
+   "multivesicular body",
+   "intraluminal vesicles",
+   "endocytosis"
+  ]
+ },
+ {
+  "file": "Organelles/exosome.svg",
+  "name": "Exosome",
+  "category": "Organelles",
+  "tags": [
+   "extracellular vesicle",
+   "EV",
+   "tetraspanin",
+   "CD63",
+   "microvesicle"
+  ]
+ },
+ {
+  "file": "Organelles/golgi-apparatus.svg",
+  "name": "Golgi apparatus",
+  "category": "Organelles",
+  "tags": [
+   "Golgi",
+   "Golgi body",
+   "cisternae",
+   "secretory pathway",
+   "trans-Golgi",
+   "glycosylation"
+  ]
+ },
+ {
+  "file": "Organelles/intermediate-filament.svg",
+  "name": "Intermediate filament",
+  "category": "Organelles",
+  "tags": [
+   "keratin",
+   "vimentin",
+   "lamin",
+   "neurofilament",
+   "cytoskeleton",
+   "coiled coil"
+  ]
+ },
+ {
+  "file": "Organelles/lipid-droplet.svg",
+  "name": "Lipid droplet",
+  "category": "Organelles",
+  "tags": [
+   "lipid body",
+   "triglyceride",
+   "fat storage",
+   "perilipin",
+   "monolayer"
+  ]
+ },
+ {
+  "file": "Organelles/lysosome.svg",
+  "name": "Lysosome",
+  "category": "Organelles",
+  "tags": [
+   "degradation",
+   "hydrolase",
+   "acidic vesicle",
+   "autophagy",
+   "organelle"
+  ]
+ },
+ {
+  "file": "Organelles/microtubule.svg",
+  "name": "Microtubule",
+  "category": "Organelles",
+  "tags": [
+   "tubulin",
+   "alpha tubulin",
+   "beta tubulin",
+   "cytoskeleton",
+   "protofilament"
+  ]
+ },
+ {
+  "file": "Organelles/mitochondrion.svg",
+  "name": "Mitochondrion",
+  "category": "Organelles",
+  "tags": [
+   "mitochondria",
+   "cristae",
+   "powerhouse",
+   "oxidative phosphorylation",
+   "ATP",
+   "organelle"
+  ]
+ },
+ {
+  "file": "Organelles/nucleolus.svg",
+  "name": "Nucleolus",
+  "category": "Organelles",
+  "tags": [
+   "rRNA synthesis",
+   "ribosome biogenesis",
+   "fibrillar center",
+   "nuclear body"
+  ]
+ },
+ {
+  "file": "Organelles/nucleus.svg",
+  "name": "Nucleus",
+  "category": "Organelles",
+  "tags": [
+   "nuclear envelope",
+   "nuclear pore",
+   "chromatin",
+   "nucleolus",
+   "nuclear"
+  ]
+ },
+ {
+  "file": "Organelles/peroxisome.svg",
+  "name": "Peroxisome",
+  "category": "Organelles",
+  "tags": [
+   "microbody",
+   "catalase",
+   "fatty acid oxidation",
+   "crystalline core",
+   "organelle"
+  ]
+ },
+ {
+  "file": "Organelles/ribosome.svg",
+  "name": "Ribosome",
+  "category": "Organelles",
+  "tags": [
+   "80S",
+   "70S",
+   "large subunit",
+   "small subunit",
+   "translation",
+   "rRNA"
+  ]
+ },
+ {
+  "file": "Organelles/rough-er.svg",
+  "name": "Rough endoplasmic reticulum",
+  "category": "Organelles",
+  "tags": [
+   "RER",
+   "rough ER",
+   "endoplasmic reticulum",
+   "ribosomes",
+   "cisternae",
+   "protein synthesis"
+  ]
+ },
+ {
+  "file": "Organelles/smooth-er.svg",
+  "name": "Smooth endoplasmic reticulum",
+  "category": "Organelles",
+  "tags": [
+   "SER",
+   "smooth ER",
+   "endoplasmic reticulum",
+   "lipid synthesis",
+   "tubular network"
+  ]
+ },
+ {
+  "file": "Organelles/vacuole.svg",
+  "name": "Vacuole",
+  "category": "Organelles",
+  "tags": [
+   "central vacuole",
+   "tonoplast",
+   "plant vacuole",
+   "storage",
+   "turgor"
+  ]
+ },
+ {
+  "file": "Organelles/vesicle.svg",
+  "name": "Vesicle",
+  "category": "Organelles",
+  "tags": [
+   "transport vesicle",
+   "secretory vesicle",
+   "cargo",
+   "membrane vesicle",
+   "synaptic vesicle"
+  ]
+ }
+]

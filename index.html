@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BioSketcher: free scientific illustration editor</title>
+  <meta name="description" content="A free, open-source, browser-based editor for scientific figures, with thousands of openly licensed icons and automatic attribution.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><img src="favicon.svg" alt="" width="22" height="22"><span>BioSketcher</span></div>
+    <input id="docTitle" class="doc-title" value="Untitled figure" aria-label="Figure title" spellcheck="false">
+    <nav class="menus">
+      <div class="menu"><button>File</button>
+        <div class="dropdown">
+          <button data-cmd="new">New figure</button>
+          <button data-cmd="open">Open project (.json)…</button>
+          <button data-cmd="save">Save project (.json)</button>
+          <button data-cmd="projects">Browser projects…</button>
+          <hr>
+          <button data-cmd="import">Import images / SVG…</button>
+          <hr>
+          <button data-cmd="export">Export…</button>
+        </div>
+      </div>
+      <div class="menu"><button>Edit</button>
+        <div class="dropdown">
+          <button data-cmd="undo">Undo <kbd>Ctrl Z</kbd></button>
+          <button data-cmd="redo">Redo <kbd>Ctrl Shift Z</kbd></button>
+          <hr>
+          <button data-cmd="cut">Cut <kbd>Ctrl X</kbd></button>
+          <button data-cmd="copy">Copy <kbd>Ctrl C</kbd></button>
+          <button data-cmd="paste">Paste <kbd>Ctrl V</kbd></button>
+          <button data-cmd="duplicate">Duplicate <kbd>Ctrl D</kbd></button>
+          <button data-cmd="delete">Delete <kbd>Del</kbd></button>
+          <hr>
+          <button data-cmd="selectAll">Select all <kbd>Ctrl A</kbd></button>
+          <button data-cmd="group">Group <kbd>Ctrl G</kbd></button>
+          <button data-cmd="ungroup">Ungroup <kbd>Ctrl Shift G</kbd></button>
+        </div>
+      </div>
+      <div class="menu"><button>View</button>
+        <div class="dropdown">
+          <button data-cmd="zoomFit">Zoom to fit <kbd>Shift 1</kbd></button>
+          <button data-cmd="zoom100">Actual size <kbd>Ctrl 0</kbd></button>
+          <hr>
+          <label><input type="checkbox" id="optGrid"> Show grid</label>
+          <label><input type="checkbox" id="optSnap"> Snap to grid</label>
+          <label><input type="checkbox" id="optGuides" checked> Smart guides</label>
+        </div>
+      </div>
+      <div class="menu"><button>Help</button>
+        <div class="dropdown">
+          <button data-cmd="shortcuts">Keyboard shortcuts</button>
+          <button data-cmd="about">About &amp; licenses</button>
+        </div>
+      </div>
+    </nav>
+    <div class="spacer"></div>
+    <div class="tools" role="toolbar" aria-label="Tools">
+      <button class="tool active" data-tool="select" title="Select (V)">
+        <svg viewBox="0 0 24 24"><path d="M5 3l14 8-6 1.5L10 19z"/></svg></button>
+      <button class="tool" data-tool="pan" title="Pan (H, or hold Space)">
+        <svg viewBox="0 0 24 24"><path d="M8 11V5a1.5 1.5 0 013 0v5m0-1V3.5a1.5 1.5 0 013 0V10m0-4a1.5 1.5 0 013 0v7c0 4-2.5 7-6.5 7S6 18 4.5 15l-1-2a1.5 1.5 0 012.6-1.5L8 14"/></svg></button>
+      <button class="tool" data-tool="arrow" title="Arrow (A)">
+        <svg viewBox="0 0 24 24"><path d="M4 20L19 5M11 5h8v8"/></svg></button>
+      <button class="tool" data-tool="text" title="Text (T)">
+        <svg viewBox="0 0 24 24"><path d="M5 5h14M12 5v15M9 20h6"/></svg></button>
+      <button class="tool" data-tool="rect" title="Rectangle (R)">
+        <svg viewBox="0 0 24 24"><rect x="4" y="6" width="16" height="12" rx="2"/></svg></button>
+      <button class="tool" data-tool="ellipse" title="Ellipse (E)">
+        <svg viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="8" ry="6"/></svg></button>
+      <button class="tool" data-tool="pen" title="Freehand pen (P)">
+        <svg viewBox="0 0 24 24"><path d="M4 20c4-1 5-6 9-9s6-4 7-7M4 20l2-5 3 3z"/></svg></button>
+    </div>
+    <div class="spacer"></div>
+    <div class="history">
+      <button data-cmd="undo" title="Undo"><svg viewBox="0 0 24 24"><path d="M9 14L4 9l5-5M4 9h11a5 5 0 010 10h-3"/></svg></button>
+      <button data-cmd="redo" title="Redo"><svg viewBox="0 0 24 24"><path d="M15 14l5-5-5-5M20 9H9a5 5 0 000 10h3"/></svg></button>
+    </div>
+    <button class="primary" data-cmd="export">Export</button>
+  </header>
+
+  <div class="main">
+    <aside class="sidebar left">
+      <nav class="tabs" role="tablist">
+        <button class="tab active" data-tab="icons" title="Icons"><svg viewBox="0 0 24 24"><circle cx="8" cy="8" r="4"/><rect x="13" y="13" width="7" height="7" rx="1"/><path d="M14 4l5 6h-10z" transform="translate(0 0)"/></svg><span>Icons</span></button>
+        <button class="tab" data-tab="shapes" title="Shapes"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="1"/><circle cx="17" cy="7" r="4"/><path d="M7 14l4 7H3z"/><path d="M17 13l1.8 3.6 4 .6-2.9 2.8.7 4-3.6-1.9-3.6 1.9.7-4-2.9-2.8 4-.6z" transform="scale(.85) translate(3 1)"/></svg><span>Shapes</span></button>
+        <button class="tab" data-tab="lines" title="Lines, arrows and brushes"><svg viewBox="0 0 24 24"><path d="M3 18c4-8 8 2 12-6s4-6 6-6"/><circle cx="6" cy="6" r="1.6"/><circle cx="10" cy="5" r="1.6"/><circle cx="14" cy="6" r="1.6"/></svg><span>Lines</span></button>
+        <button class="tab" data-tab="text" title="Text"><svg viewBox="0 0 24 24"><path d="M5 5h14M12 5v15M9 20h6"/></svg><span>Text</span></button>
+        <button class="tab" data-tab="templates" title="Templates"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 9v12"/></svg><span>Templates</span></button>
+        <button class="tab" data-tab="uploads" title="Uploads"><svg viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M4 16v3a1 1 0 001 1h14a1 1 0 001-1v-3"/></svg><span>Uploads</span></button>
+        <button class="tab" data-tab="phylopic" title="PhyloPic silhouettes"><svg viewBox="0 0 24 24"><path d="M3 15c2-4 6-6 10-5l3-4 1 4c2 1 4 3 4 5-3 0-4-1-6-1l-2 4h-2l1-4c-3 0-6 1-9 1z"/></svg><span>PhyloPic</span></button>
+        <button class="tab" data-tab="credits" title="Credits and licenses"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15 9.5a3.5 3.5 0 100 5"/></svg><span>Credits</span></button>
+      </nav>
+      <div class="panel" id="panel-icons">
+        <div class="search">
+          <input id="iconSearch" type="search" placeholder="Search icons: neuron, pipette, virus…" autocomplete="off">
+        </div>
+        <div class="filters">
+          <select id="iconCategory" aria-label="Category"><option value="">All categories</option></select>
+          <details class="srcfilter">
+            <summary>Sources &amp; licenses</summary>
+            <div id="sourceChecks"></div>
+            <label><input type="checkbox" id="fNoAttr"> No attribution needed (CC0)</label>
+            <label><input type="checkbox" id="fNoSA"> Exclude ShareAlike</label>
+          </details>
+        </div>
+        <div class="quick" id="quickCats"></div>
+        <div class="count" id="iconCount"></div>
+        <div class="grid" id="iconGrid"></div>
+      </div>
+      <div class="panel hidden" id="panel-shapes"></div>
+      <div class="panel hidden" id="panel-lines"></div>
+      <div class="panel hidden" id="panel-text"></div>
+      <div class="panel hidden" id="panel-templates"></div>
+      <div class="panel hidden" id="panel-uploads"></div>
+      <div class="panel hidden" id="panel-phylopic"></div>
+      <div class="panel hidden" id="panel-credits"></div>
+    </aside>
+
+    <section class="stage" id="stage">
+      <canvas id="c"></canvas>
+      <div class="stage-hint" id="stageHint"></div>
+      <div class="zoombar">
+        <button data-cmd="zoomOut" title="Zoom out">−</button>
+        <button id="zoomLabel" data-cmd="zoomFit" title="Zoom to fit">100%</button>
+        <button data-cmd="zoomIn" title="Zoom in">+</button>
+      </div>
+      <div class="drop-overlay" id="dropOverlay">Drop SVG, PNG or JPG files to add them</div>
+    </section>
+
+    <aside class="sidebar right">
+      <div class="props" id="props"></div>
+      <div class="layers">
+        <div class="layers-head"><span>Layers</span></div>
+        <ul id="layerList"></ul>
+      </div>
+    </aside>
+  </div>
+
+  <dialog id="dialog"><form method="dialog" id="dialogBody"></form></dialog>
+  <div class="toast" id="toast"></div>
+
+  <script src="vendor/fabric.min.js"></script>
+  <script src="vendor/jspdf.umd.min.js"></script>
+  <script src="vendor/svg2pdf.umd.min.js"></script>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
