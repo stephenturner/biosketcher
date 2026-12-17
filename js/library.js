@@ -1,4 +1,5 @@
 /* global fabric */
+import { words, tokens, stem, editDistance } from './textsearch.js';
 // Icon library: loads library/index.json, searches it, and turns icons into editable fabric groups.
 
 export class Library {
@@ -18,49 +19,104 @@ export class Library {
     this.sources.phylopic = this.sources.phylopic || { name: 'PhyloPic', url: 'https://www.phylopic.org' };
     this.sources.upload = this.sources.upload || { name: 'Your upload', url: '' };
     if (this.sources.original) this.sources.original.url = '';
-    const lk = d.licenseKeys, sk = d.sourceKeys;
+    const lk = d.licenseKeys, sk = d.sourceKeys, F = (n) => d.fields.indexOf(n);
+    this.topics = d.topics || [];
+    const conceptWords = (d.concepts || []).map((terms) => terms.flatMap(words));
+    this.vocab = new Map(); // search word -> number of icons using it, for "did you mean"
     this.icons = d.icons.map((a, i) => {
       const ic = { i, name: a[0], source: sk[a[1]], category: a[2], license: lk[a[3]], author: a[4], file: a[5], tags: a[6] || '', imageOnly: !!a[7] };
-      ic.hay = `${ic.name} ${ic.category} ${ic.tags} ${ic.author} ${this.sources[ic.source]?.name || ''}`.toLowerCase().replace(/[_-]/g, ' ');
-      ic.lname = ic.name.toLowerCase();
+      ic.topics = String(a[F('topics')] ?? '').split(' ').filter(Boolean).map(Number);
+      const concepts = String(a[F('concepts')] ?? '').split(' ').filter(Boolean).map(Number);
+      ic.nameToks = tokens(ic.name);
+      const tagWords = [...words(ic.tags), ...concepts.flatMap((c) => conceptWords[c] || [])];
+      ic.tagToks = [...new Set(tagWords.map(stem))];
+      ic.catToks = tokens(ic.category);
+      ic.otherToks = tokens(`${ic.author} ${this.sources[ic.source]?.name || ''}`);
+      ic.normName = ic.nameToks.join(' ');
+      // spelled-out words (not stems) so a correction reads naturally
+      for (const w of new Set([...words(ic.name), ...tagWords])) this.vocab.set(w, (this.vocab.get(w) || 0) + 1);
       return ic;
     });
     this.icons.forEach((ic) => this.byFile.set(ic.file, ic));
     this.categories = [...new Set(this.icons.map((i) => i.category))].sort((a, b) => a.localeCompare(b));
+    this.topicCounts = this.topics.map((_, t) => this.icons.filter((ic) => ic.topics.includes(t)).length);
     return this;
   }
 
-  search(q, { sources = null, category = '', noAttribution = false, noShareAlike = false, list = null } = {}) {
-    const terms = q.toLowerCase().trim().split(/\s+/).filter(Boolean);
-    let pool = list || this.icons;
-    const res = [];
-    for (const ic of pool) {
-      if (sources && !sources.has(ic.source)) continue;
-      if (category && ic.category !== category) continue;
-      const L = this.licenses[ic.license] || {};
-      if (noAttribution && L.attribution) continue;
-      if (noShareAlike && L.sharealike) continue;
-      let score = 0;
-      if (terms.length) {
-        let ok = true;
-        for (const t of terms) {
-          const stem = t.length > 3 ? t.replace(/(es|s)$/, '') : t;
-          const idx = ic.hay.indexOf(stem);
-          if (idx < 0) { ok = false; break; }
-          if (ic.lname === t) score += 100;
-          else if (ic.lname.startsWith(stem)) score += 40;
-          else if (ic.lname.includes(stem)) score += 25;
-          else if (ic.category.toLowerCase().includes(stem)) score += 8;
-          else score += 4;
-        }
-        if (!ok) continue;
-      }
-      // originals first, then Bioicons, then everything else
-      score += { original: 6, bioicons: 4, healthicons: 2 }[ic.source] || 0;
-      res.push([score, ic]);
+  // Score one icon for the query words; 0 means it doesn't match every word.
+  scoreIcon(ic, q, phrase) {
+    let score = 0;
+    const has = (arr, t) => arr.includes(t);
+    // prefixes count only for longer words, so "rat" doesn't find "ratio" but "mitoch" finds mitochondria
+    const pre = (arr, t) => t.length >= 4 && arr.some((w) => w.length > t.length && w.startsWith(t));
+    for (const t of q) {
+      if (has(ic.nameToks, t)) score += 30;
+      else if (pre(ic.nameToks, t)) score += 18;
+      else if (has(ic.tagToks, t)) score += 12;
+      else if (pre(ic.tagToks, t)) score += 7;
+      else if (has(ic.catToks, t)) score += 6;
+      else if (pre(ic.catToks, t)) score += 3;
+      else if (has(ic.otherToks, t)) score += 2;
+      else return 0;
     }
-    res.sort((a, b) => b[0] - a[0] || a[1].name.length - b[1].name.length);
-    return res.map((r) => r[1]);
+    if (ic.normName === phrase) score += 60;
+    else if (q.length > 1 && (' ' + ic.normName + ' ').includes(' ' + phrase + ' ')) score += 25;
+    else if (ic.normName.startsWith(q[0])) score += 4;
+    return score;
+  }
+
+  // Returns matching icons, best first. If nothing matches and a word looks misspelled,
+  // the result is for the corrected query and carries it as `.corrected`.
+  search(q, { sources = null, category = '', topic = -1, noAttribution = false, noShareAlike = false, list = null } = {}) {
+    const run = (terms) => {
+      const phrase = terms.join(' ');
+      const res = [];
+      for (const ic of list || this.icons) {
+        if (sources && !sources.has(ic.source)) continue;
+        if (category && ic.category !== category) continue;
+        if (topic >= 0 && !ic.topics.includes(topic)) continue;
+        const L = this.licenses[ic.license] || {};
+        if (noAttribution && L.attribution) continue;
+        if (noShareAlike && L.sharealike) continue;
+        let score = terms.length ? this.scoreIcon(ic, terms, phrase) : 1;
+        if (!score) continue;
+        // drawn-for-science sources first; recolorable icons before image-only ones
+        score += { original: 8, bioicons: 6, healthicons: 3, 'medical-icon': 2 }[ic.source] || 0;
+        if (ic.imageOnly) score -= 2;
+        res.push([score, ic]);
+      }
+      res.sort((a, b) => b[0] - a[0] || a[1].name.length - b[1].name.length);
+      return res.map((r) => r[1]);
+    };
+    const terms = tokens(q);
+    let out = run(terms);
+    if (!out.length && terms.length) {
+      const raw = words(q);
+      const fixed = raw.map((w) => this.correct(w)).join(' ');
+      if (fixed !== raw.join(' ')) {
+        out = run(tokens(fixed));
+        if (out.length) out.corrected = fixed;
+      }
+    }
+    return out;
+  }
+
+  // closest known word within a small edit distance, preferring common words
+  correct(t) {
+    if (t.length < 4 || this.vocab.has(t) || this.vocab.has(stem(t))) return t;
+    // run-together words: "testtube" -> "test tube"
+    for (let k = 3; k <= t.length - 3; k++) {
+      const a = t.slice(0, k), b = t.slice(k);
+      if (this.vocab.has(a) && this.vocab.has(b)) return a + ' ' + b;
+    }
+    const max = t.length >= 8 ? 2 : 1;
+    let best = t, bestD = max + 1, bestN = 0;
+    for (const [w, n] of this.vocab) {
+      if (Math.abs(w.length - t.length) > max) continue;
+      const dist = editDistance(t, w, max);
+      if (dist < bestD || (dist === bestD && n > bestN)) { best = w; bestD = dist; bestN = n; }
+    }
+    return bestD <= max ? best : t;
   }
 
   url(ic) { return this.base + ic.file; }
@@ -238,7 +294,7 @@ export function tint(g, hueShift, satScale = 1, lightShift = 0) {
   }
 }
 
-// Colourise to one target hue (like BioRender's "recolor"): keep each colour's lightness
+// Colourise to one target hue (a one-click "recolor"): keep each colour's lightness
 export function colorize(g, targetHex) {
   const [th, ts] = hsl(targetHex);
   for (const e of palette(g)) {

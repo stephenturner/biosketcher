@@ -12,6 +12,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { createRequire } from 'node:module';
+import { tagLibrary } from './tag-library.mjs';
 
 const args = Object.fromEntries(
   process.argv.slice(2).reduce((acc, v, i, a) => (v.startsWith('--') ? acc.concat([[v.slice(2), a[i + 1]]]) : acc), [])
@@ -101,7 +102,7 @@ function writeIcon(rel, svg, prefix) {
 }
 
 function add(name, source, category, license, author, file, tags = []) {
-  icons.push([name, srcIdx.indexOf(source), category, licIdx.indexOf(license), author || '', file, tags.join(' ')]);
+  icons.push([name, srcIdx.indexOf(source), category, licIdx.indexOf(license), author || '', file, tags.join(', ')]);
 }
 
 const pretty = (s) => s.replace(/[_-]+/g, ' ').replace(/\s+/g, ' ').trim();
@@ -210,8 +211,10 @@ for (const ic of icons) {
 }
 console.log('image-only icons:', nFallback);
 
-fs.writeFileSync(
-  path.join(LIB, 'index.json'),
-  JSON.stringify({ version: 1, built: new Date().toISOString().slice(0, 10), licenses: LICENSES, licenseKeys: licIdx, sources: SOURCES, sourceKeys: srcIdx, fields: ['name', 'source', 'category', 'license', 'author', 'file', 'tags', 'imageOnly'], icons })
-);
+for (const ic of icons) if (ic[7] === undefined) ic[7] = 0;
+const index = { version: 2, built: new Date().toISOString().slice(0, 10), licenses: LICENSES, licenseKeys: licIdx, sources: SOURCES, sourceKeys: srcIdx, fields: ['name', 'source', 'category', 'license', 'author', 'file', 'tags', 'imageOnly'], icons };
+// fix names, add thesaurus concepts and topics (see tools/tag-library.mjs)
+const tagged = tagLibrary(index);
+console.log('names fixed:', tagged.fixed, 'concepts:', tagged.concepts);
+fs.writeFileSync(path.join(LIB, 'index.json'), JSON.stringify(index));
 console.log(`icons: ${icons.length}, svgo failures: ${failed}, ${(bytesIn / 1e6).toFixed(1)} MB -> ${(bytesOut / 1e6).toFixed(1)} MB`);

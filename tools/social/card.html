@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<!-- Source for social.png (1200x630). Render with: node tools/social/render.js -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1200px; height: 630px; overflow: hidden; }
+  body {
+    font-family: Inter, 'Helvetica Neue', Arial, sans-serif; color: #1e2b3a;
+    background: radial-gradient(900px 600px at 85% 30%, #e3ecfb 0%, #f5f8fd 55%, #fbfcfe 100%);
+    position: relative;
+  }
+  .left { position: absolute; left: 72px; top: 70px; width: 520px; }
+  .brand { display: flex; align-items: center; gap: 16px; font-size: 34px; font-weight: 700; letter-spacing: -0.02em; }
+  .brand img { width: 60px; height: 60px; }
+  h1 { margin-top: 44px; font-size: 58px; line-height: 1.04; font-weight: 800; letter-spacing: -0.035em; }
+  h1 span { color: #2f6fdf; }
+  p.sub { margin-top: 24px; font-size: 23px; line-height: 1.4; color: #4a5a6e; }
+  .pills { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 30px; }
+  .pill { font-size: 17px; font-weight: 600; color: #2f6fdf; background: #e8f0fd; border-radius: 999px; padding: 8px 15px; }
+  .url { position: absolute; left: 72px; bottom: 44px; font-size: 18px; color: #7a8899; font-weight: 500; }
+
+  .board {
+    position: absolute; left: 650px; top: 64px; width: 488px; height: 502px; background: #fff;
+    border-radius: 18px; box-shadow: 0 24px 60px rgba(30, 60, 110, .16), 0 2px 6px rgba(30, 60, 110, .08);
+    transform: rotate(1.5deg);
+  }
+  .bar { height: 38px; border-bottom: 1px solid #e6ebf2; display: flex; align-items: center; gap: 7px; padding: 0 16px; }
+  .bar i { width: 11px; height: 11px; border-radius: 50%; background: #dfe5ee; display: block; }
+  .fig { position: absolute; inset: 38px 0 0 0; }
+  .fig img { position: absolute; }
+  .fig .lbl { position: absolute; font-size: 14px; font-weight: 600; color: #33475b; text-align: center; width: 120px; }
+  .fig .panel { position: absolute; font-size: 20px; font-weight: 800; color: #1e2b3a; }
+  .fig svg { position: absolute; inset: 0; }
+  .float { position: absolute; opacity: .9; }
+</style>
+</head>
+<body>
+  <div class="left">
+    <div class="brand"><img src="../../favicon.svg" alt="">BioSketcher</div>
+    <h1>Scientific figures,<br><span>free and open.</span></h1>
+    <p class="sub">Draw cells, pathways and lab workflows in your browser with 5,000+ openly licensed icons.</p>
+    <div class="pills"><span class="pill">No account</span><span class="pill">SVG · PDF · PNG</span><span class="pill">Open source</span></div>
+  </div>
+  <div class="url">stephenturner.github.io/biosketcher</div>
+
+  <div class="board">
+    <div class="bar"><i></i><i></i><i></i></div>
+    <div class="fig">
+      <svg viewBox="0 0 488 464" width="488" height="464">
+        <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#3d7cb8"/></marker></defs>
+        <!-- membrane band behind the top row -->
+        <rect x="24" y="22" width="440" height="190" rx="14" fill="#f3f7fd"/>
+        <path d="M134 108 C 160 96, 178 96, 196 104" stroke="#3d7cb8" stroke-width="3.5" fill="none" marker-end="url(#a)"/>
+        <path d="M300 104 C 318 96, 336 96, 356 108" stroke="#3d7cb8" stroke-width="3.5" fill="none" marker-end="url(#a)"/>
+        <path d="M244 214 C 244 236, 244 246, 244 262" stroke="#3d7cb8" stroke-width="3.5" fill="none" marker-end="url(#a)" stroke-dasharray="7 6"/>
+        <path d="M150 350 C 170 340, 182 340, 198 346" stroke="#c4553b" stroke-width="3.5" fill="none" marker-end="url(#a)"/>
+        <path d="M296 346 C 314 340, 326 340, 344 350" stroke="#c4553b" stroke-width="3.5" fill="none" marker-end="url(#a)"/>
+      </svg>
+      <span class="panel" style="left:36px;top:30px">A</span>
+      <span class="panel" style="left:36px;top:240px">B</span>
+      <img src="../../library/original/Microbes/coronavirus.svg" style="left:48px;top:62px;width:86px">
+      <img src="../../library/original/Immune/dendritic-cell.svg" style="left:194px;top:52px;width:104px">
+      <img src="../../library/original/Immune/t-cell.svg" style="left:356px;top:62px;width:90px">
+      <span class="lbl" style="left:31px;top:162px">Virus</span>
+      <span class="lbl" style="left:186px;top:162px">Dendritic cell</span>
+      <span class="lbl" style="left:341px;top:162px">T cell</span>
+      <img src="../../library/original/Immune/b-cell.svg" style="left:60px;top:300px;width:88px">
+      <img src="../../library/original/Immune/plasma-cell.svg" style="left:200px;top:296px;width:96px">
+      <img src="../../library/original/Immune/antibody-igg.svg" style="left:352px;top:300px;width:84px">
+      <span class="lbl" style="left:44px;top:402px">B cell</span>
+      <span class="lbl" style="left:188px;top:402px">Plasma cell</span>
+      <span class="lbl" style="left:334px;top:402px">Antibodies</span>
+    </div>
+  </div>
+  <img class="float" src="../../library/original/Molecules/dna-double-helix.svg" style="left:1100px;top:470px;width:84px;transform:rotate(-18deg)">
+  <img class="float" src="../../library/original/Organisms/mouse.svg" style="left:596px;top:470px;width:96px">
+  <img class="float" src="../../library/original/Lab_Equipment/micropipette.svg" style="left:1120px;top:20px;width:52px;transform:rotate(22deg)">
+</body>
+</html>

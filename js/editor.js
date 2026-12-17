@@ -373,11 +373,29 @@ export class Editor extends EventTarget {
     this._emit('artboard');
   }
 
+  // Adds and removes get their own undo step at once; edits are batched for 250 ms. A pending
+  // snapshot is never pushed later by a newer change, or quick steps would merge into one.
   _changed(reason) {
     if (this._muted) return;
-    clearTimeout(this._histTimer);
-    this._histTimer = setTimeout(() => this.snapshot(), reason === 'add' || reason === 'remove' ? 0 : 250);
+    const delay = reason === 'add' || reason === 'remove' ? 0 : 250;
+    const due = performance.now() + delay;
+    if (this._histTimer && this._histDue <= due) {
+      clearTimeout(this._histLate);
+      this._histLate = setTimeout(() => this.snapshot(), delay);
+    } else {
+      clearTimeout(this._histTimer);
+      this._histDue = due;
+      this._histTimer = setTimeout(() => { this._histTimer = null; this.snapshot(); }, delay);
+    }
     this._emit('changed', reason);
+  }
+
+  // record any pending edit as its own step (called before adding an object)
+  flushHistory() {
+    if (!this._histTimer && !this._histLate) return;
+    clearTimeout(this._histTimer); clearTimeout(this._histLate);
+    this._histTimer = this._histLate = null;
+    this.snapshot();
   }
 
   snapshot() {
@@ -407,6 +425,7 @@ export class Editor extends EventTarget {
 
   // ---------- object helpers ----------
   add(obj, { select = true, center = false, at = null } = {}) {
+    this.flushHistory();
     if (!obj.uid) obj.uid = newUid();
     if (center || at) {
       const p = at || this.viewCenter();

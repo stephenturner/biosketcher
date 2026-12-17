@@ -5,6 +5,21 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>BioSketcher: free scientific illustration editor</title>
   <meta name="description" content="A free, open-source, browser-based editor for scientific figures, with thousands of openly licensed icons and automatic attribution.">
+  <link rel="canonical" href="https://stephenturner.github.io/biosketcher/">
+  <!-- Social preview. og:image must be an absolute URL; social.png is rendered from tools/social/card.html -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="BioSketcher">
+  <meta property="og:title" content="BioSketcher: free scientific illustration editor">
+  <meta property="og:description" content="Draw cells, pathways and lab workflows in your browser with 5,000+ openly licensed icons. No account. Export SVG, PDF and PNG.">
+  <meta property="og:url" content="https://stephenturner.github.io/biosketcher/">
+  <meta property="og:image" content="https://stephenturner.github.io/biosketcher/social.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="BioSketcher: an example figure showing a virus, dendritic cell, T cell, B cell, plasma cell and antibodies">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="BioSketcher: free scientific illustration editor">
+  <meta name="twitter:description" content="Draw cells, pathways and lab workflows in your browser with 5,000+ openly licensed icons.">
+  <meta name="twitter:image" content="https://stephenturner.github.io/biosketcher/social.png">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/app.css">
 </head>
@@ -97,10 +112,10 @@
       </nav>
       <div class="panel" id="panel-icons">
         <div class="search">
-          <input id="iconSearch" type="search" placeholder="Search icons: neuron, pipette, virus…" autocomplete="off">
+          <input id="iconSearch" type="search" placeholder="Search icons: T cell, mice, pipette…" autocomplete="off">
         </div>
         <div class="filters">
-          <select id="iconCategory" aria-label="Category"><option value="">All categories</option></select>
+          <select id="iconCategory" aria-label="Topic"><option value="">All topics</option></select>
           <details class="srcfilter">
             <summary>Sources &amp; licenses</summary>
             <div id="sourceChecks"></div>

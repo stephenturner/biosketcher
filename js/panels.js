@@ -21,7 +21,11 @@ export function initIconsPanel(app) {
   let mode = 'all'; // all | favs | recent
   const sources = new Set(Object.keys(lib.sources));
 
-  for (const c of lib.categories) cat.appendChild(h('option', { value: c }, c));
+  // shared topics first, then each source's own categories
+  lib.topics.forEach((name, i) => { if (lib.topicCounts[i]) cat.appendChild(h('option', { value: 't:' + i }, `${name} (${lib.topicCounts[i].toLocaleString()})`)); });
+  const og = h('optgroup', { label: 'Source categories' });
+  for (const c of lib.categories) og.appendChild(h('option', { value: 'c:' + c }, c));
+  cat.appendChild(og);
   const sc = $('#sourceChecks');
   const counts = {};
   lib.icons.forEach((i) => (counts[i.source] = (counts[i.source] || 0) + 1));
@@ -55,11 +59,16 @@ export function initIconsPanel(app) {
     let list = null;
     if (mode === 'favs') list = load(FAV_KEY).map((f) => lib.byFile.get(f)).filter(Boolean);
     if (mode === 'recent') list = load(RECENT_KEY).map((f) => lib.byFile.get(f)).filter(Boolean);
-    results = lib.search(q.value, { sources, category: cat.value, noAttribution: $('#fNoAttr').checked, noShareAlike: $('#fNoSA').checked, list });
+    const cv = cat.value;
+    const filter = { category: cv.startsWith('c:') ? cv.slice(2) : '', topic: cv.startsWith('t:') ? +cv.slice(2) : -1 };
+    results = lib.search(q.value, { sources, ...filter, noAttribution: $('#fNoAttr').checked, noShareAlike: $('#fNoSA').checked, list });
     if (mode !== 'all' && !q.value) results = list.filter((ic) => results.includes(ic));
     grid.innerHTML = '';
     shown = 0;
-    count.textContent = `${results.length.toLocaleString()} icon${results.length === 1 ? '' : 's'}`;
+    const n = `${results.length.toLocaleString()} icon${results.length === 1 ? '' : 's'}`;
+    if (results.corrected) count.textContent = `No match for “${q.value.trim()}”. Showing “${results.corrected}”: ${n}`;
+    else if (!results.length && q.value.trim()) count.textContent = 'No icons found. Try a broader word, another topic, or the PhyloPic tab for organisms.';
+    else count.textContent = n;
     more();
   }
 
@@ -84,7 +93,7 @@ export function initIconsPanel(app) {
     const L = lib.licenses[ic.license] || {};
     const el = h('div', {
       class: 'cell', draggable: 'true',
-      title: `${ic.name}\n${lib.sources[ic.source]?.name || ic.source}${ic.author ? ' · ' + ic.author : ''}\n${L.name || ic.license}${L.attribution ? ' (credit required)' : ''}\n${ic.category}`,
+      title: `${ic.name}\n${lib.sources[ic.source]?.name || ic.source}${ic.author ? ' · ' + ic.author : ''}\n${L.name || ic.license}${L.attribution ? ' (credit required)' : ''}\n${ic.category}${ic.topics.length ? ' · ' + ic.topics.map((t) => lib.topics[t]).join(', ') : ''}`,
     }, h('img', { src: lib.url(ic), loading: 'lazy', alt: ic.name, decoding: 'async' }));
     if (L.attribution) el.appendChild(h('span', { class: 'lic' }, L.sharealike ? 'BY-SA' : L.name.replace('CC ', '').replace(/ \d\.\d/, '')));
     const fb = h('button', { class: 'fav' + (fav ? ' on' : ''), title: 'Favorite' }, fav ? '★' : '☆');

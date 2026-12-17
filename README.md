@@ -4,9 +4,10 @@
 
 BioSketcher is a free, open-source editor for scientific illustrations. It runs entirely in the browser as static HTML and JavaScript, so you can host it on GitHub Pages with no server and no build step. Nothing a user draws ever leaves their computer.
 
-It covers the parts of BioRender that people use day to day:
+It covers the parts of another popular biological rendering tool that people use day to day:
 
 - A searchable library of 5,157 openly licensed icons. Click or drag any icon onto the canvas.
+- Search that knows biology. "mice" finds mouse icons, "erythrocyte" and "red blood cell" find the same icons, "tumour" matches "tumor", "glia" finds astrocytes and microglia, and typos such as "mitocondria" are corrected. Icons can also be filtered by 16 topics, such as Immune system, Lab equipment or DNA, RNA & genes.
 - One-click recoloring. Change each color in an icon, colorize the whole icon to one hue, tint it, or make it grayscale or monochrome.
 - Arrows and connectors: straight, curved and elbow routes, activation, inhibition, binding and catalysis heads, and solid, dashed or dotted lines. An arrow that starts or ends on an object sticks to it and follows when the object moves.
 - Brushes that draw along any path you sketch: lipid bilayers and monolayers, simple membranes, DNA double helix, RNA, actin, microtubules, peptide chains, collagen and wavy lines. They can be closed into cell outlines and reshaped point by point.
@@ -63,6 +64,15 @@ python3 -m http.server 8000
 
 Then open http://localhost:8000.
 
+## Tests
+
+```bash
+node tests/search.mjs   # search checks against the real index, Node only
+node tests/e2e.js       # drives the editor in headless Chromium; needs Playwright
+```
+
+`AGENTS.md` has notes for anyone, human or coding agent, changing the code.
+
 ## Rebuild or extend the icon library
 
 `tools/build-library.mjs` optimizes every SVG with SVGO, inlines CSS so icons can be recolored, prefixes ids so icons can share a canvas, and writes `library/index.json`. To rebuild from upstream:
@@ -77,7 +87,23 @@ cd - && node tools/build-library.mjs --bioicons /tmp/bioicons --healthicons /tmp
 
 Existing output files are reused; pass `--force` to re-optimize everything. Malformed or empty upstream files are skipped.
 
-Some icons use SVG features that Fabric.js draws wrongly (embedded HTML, masks, odd clip paths) or that are heavy enough to crash a browser tab. These are listed in `library/fallback.json` and placed as embedded images, which look right but can't be recolored. `tools/check-fidelity.js` produces that list: with a local server running on port 8765, it draws every icon both ways in headless Chromium and records where they differ (`FILTER=<regex>` limits a run to some files). It needs Playwright. To add your own icons, put SVGs under `library/original/<Category>/`, list them in a `manifest-*.json` file next to the others, and rerun the script.
+Some icons use SVG features that Fabric.js draws wrongly (embedded HTML, masks, odd clip paths) or that are heavy enough to crash a browser tab. These are listed in `library/fallback.json` and placed as embedded images, which look right but can't be recolored. `tools/check-fidelity.js` produces that list: with a local server running on port 8765, it draws every icon both ways in headless Chromium and records where they differ (`FILTER=<regex>` limits a run to some files). It needs Playwright.
+
+To add your own icons, put SVGs under `library/original/<Category>/`, list them in a `manifest-*.json` file next to the others, and rerun the script.
+
+### Search metadata
+
+Most upstream icons come with nothing but a file name, so the build adds search data itself (`tools/tag-library.mjs`, which `build-library.mjs` calls at the end):
+
+- It fixes misspelled and run-together words in upstream names ("platetelet", "lightblue", "measuringcylinder"). The list is `NAME_FIXES` in that file. Display names change; file paths do not.
+- It tags each icon with concepts from `tools/thesaurus.mjs`, a hand-written biology thesaurus of synonyms (erythrocyte, red blood cell, RBC) and parent terms (ant and bee are insects; mouse and rat are rodents). About 88% of icons match at least one concept.
+- It gives each icon one or more topics, from its source category and its concepts.
+
+After editing the thesaurus or the name fixes, run `node tools/tag-library.mjs` to update `library/index.json` without rebuilding the SVGs. Both the build and the browser reduce words with `js/textsearch.js` (plurals, irregular plurals such as mice and bacteria, British spellings), so they always agree.
+
+## Social preview
+
+`social.png` (1200x630) is the link preview image named in the Open Graph tags in `index.html`. It is rendered from `tools/social/card.html` with `node tools/social/render.js`. The tags use absolute URLs for `stephenturner.github.io/biosketcher`; change them if you host the site somewhere else. To use the same image as the repository's preview on GitHub, upload it under Settings, General, Social preview.
 
 ## Code layout
 
@@ -87,12 +113,14 @@ Some icons use SVG features that Fabric.js draws wrongly (embedded HTML, masks, 
 | `js/app.js` | Startup, tools, commands, dialogs, keyboard shortcuts, drag and drop, autosave |
 | `js/editor.js` | Canvas, artboard, zoom and pan, undo history, smart guides, alignment, arrow attachment |
 | `js/pathobjects.js` | Custom Fabric.js objects: `Connector` (arrows) and `Polymer` (pattern brushes) |
-| `js/library.js` | Icon index, search, SVG loading and recoloring |
+| `js/library.js` | Icon index, search ranking, spelling correction, SVG loading and recoloring |
+| `js/textsearch.js` | Word splitting and stemming shared by the browser and the library build |
 | `js/panels.js` | Left-hand panels (icons, shapes, lines, text, uploads, credits) |
 | `js/props.js` | Properties panel and layers list |
 | `js/templates.js` | Starter templates |
 | `js/phylopic.js` | PhyloPic search |
 | `js/export.js` | PNG, JPG, SVG and PDF export, project files, browser storage |
+| `tools/` | Library build, tagging, thesaurus, render check and social card (Node, not served to users) |
 | `vendor/` | Fabric.js 5.3.0, jsPDF 4.2.1, svg2pdf.js 2.9.0 (all MIT) |
 
 ## License
