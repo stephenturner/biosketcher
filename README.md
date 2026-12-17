@@ -101,10 +101,6 @@ Most upstream icons come with nothing but a file name, so the build adds search 
 
 After editing the thesaurus or the name fixes, run `node tools/tag-library.mjs` to update `library/index.json` without rebuilding the SVGs. Both the build and the browser reduce words with `js/textsearch.js` (plurals, irregular plurals such as mice and bacteria, British spellings), so they always agree.
 
-## Social preview
-
-`social.png` (1200x630) is the link preview image named in the Open Graph tags in `index.html`. It is rendered from `tools/social/card.html` with `node tools/social/render.js`. The tags use absolute URLs for `stephenturner.github.io/biosketcher`; change them if you host the site somewhere else. To use the same image as the repository's preview on GitHub, upload it under Settings, General, Social preview.
-
 ## Code layout
 
 | File | What it does |
@@ -120,7 +116,7 @@ After editing the thesaurus or the name fixes, run `node tools/tag-library.mjs` 
 | `js/templates.js` | Starter templates |
 | `js/phylopic.js` | PhyloPic search |
 | `js/export.js` | PNG, JPG, SVG and PDF export, project files, browser storage |
-| `tools/` | Library build, tagging, thesaurus, render check and social card (Node, not served to users) |
+| `tools/` | Library build, tagging, thesaurus and render check (Node, not served to users) |
 | `vendor/` | Fabric.js 5.3.0, jsPDF 4.2.1, svg2pdf.js 2.9.0 (all MIT) |
 
 ## License
