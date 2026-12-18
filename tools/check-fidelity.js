@@ -7,7 +7,7 @@
 const { chromium } = require('playwright');
 const fs = require('fs');
 (async () => {
-  const b = await chromium.launch();
+  const b = await chromium.launch({ channel: process.env.PLAYWRIGHT_CHANNEL });
   const shard = +(process.env.SHARD || 0), shards = +(process.env.SHARDS || 1);
   const BATCH = 250;
   const srcs = process.argv.slice(2);

@@ -20,6 +20,7 @@ const CASES = [
   ['petri dishes', 'petri'], ['96 well plate', 'well'], ['t75', 'flask'], ['pytorch', 'pytorch'],
   ['virus', 'virus', 150], ['covid', 'coronavirus'], ['cytoskeleton', 'microtubule'],
   ['amino acid', 'amino'], ['western blot', 'blot'], ['zebrafish', 'zebrafish'],
+  ['animal shelter', 'animal shelter'], ['ambulance', 'ambulance'], ['drinking water', 'drinking water'],
   // misspellings and run-together words are corrected
   ['mitocondria', 'mitochondri'], ['pipete', 'pipette'], ['centrifugue', 'centrifuge'], ['testtube', 'test tube'],
 ];

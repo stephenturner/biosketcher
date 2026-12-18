@@ -94,15 +94,16 @@ export function initIconsPanel(app) {
     const el = h('div', {
       class: 'cell', draggable: 'true',
       title: `${ic.name}\n${lib.sources[ic.source]?.name || ic.source}${ic.author ? ' · ' + ic.author : ''}\n${L.name || ic.license}${L.attribution ? ' (credit required)' : ''}\n${ic.category}${ic.topics.length ? ' · ' + ic.topics.map((t) => lib.topics[t]).join(', ') : ''}`,
-    }, h('img', { src: lib.url(ic), loading: 'lazy', alt: ic.name, decoding: 'async' }));
+    }, h('button', { class: 'insert-icon', 'aria-label': 'Insert ' + ic.name }, h('img', { src: lib.url(ic), loading: 'lazy', alt: '', decoding: 'async' })));
     if (L.attribution) el.appendChild(h('span', { class: 'lic' }, L.sharealike ? 'BY-SA' : L.name.replace('CC ', '').replace(/ \d\.\d/, '')));
-    const fb = h('button', { class: 'fav' + (fav ? ' on' : ''), title: 'Favorite' }, fav ? '★' : '☆');
+    const fb = h('button', { class: 'fav' + (fav ? ' on' : ''), 'aria-label': 'Favorite ' + ic.name, 'aria-pressed': String(fav), title: 'Favorite' }, fav ? '★' : '☆');
     fb.addEventListener('click', (e) => {
       e.stopPropagation();
       let f = load(FAV_KEY);
       if (f.includes(ic.file)) f = f.filter((x) => x !== ic.file); else f.unshift(ic.file);
       save(FAV_KEY, f);
       fb.classList.toggle('on');
+      fb.setAttribute('aria-pressed', String(fb.classList.contains('on')));
       fb.textContent = fb.classList.contains('on') ? '★' : '☆';
     });
     el.appendChild(fb);
@@ -164,7 +165,7 @@ export function initShapesPanel(app) {
   p.appendChild(h('h3', {}, 'Shapes'));
   const g = h('div', { class: 'tile-grid' });
   for (const [name, make] of SHAPES) {
-    const t = h('div', { class: 'tile', draggable: 'true', title: name, html: shapePreview(make) }, name);
+    const t = h('button', { class: 'tile', draggable: 'true', title: name, html: shapePreview(make) }, name);
     t.addEventListener('click', () => app.addShape(make(), name));
     t.addEventListener('dragstart', (e) => e.dataTransfer.setData('application/x-biosketcher-shape', name));
     g.appendChild(t);
@@ -182,7 +183,7 @@ export function initShapesPanel(app) {
     ['Plate 24', () => app.addPlate(4, 6)],
   ];
   for (const [name, fn] of helpers) {
-    const t = h('div', { class: 'tile' }, h('div', { style: { fontSize: '22px', height: '40px', display: 'grid', placeItems: 'center' } }, { 'Panel labels': 'A B', 'Scale bar': '⟞ 10 µm', Legend: '▦', Timeline: '•—•—•', 'Plate 96': '⣿⣿', 'Plate 24': '⠿⠿' }[name]), name);
+    const t = h('button', { class: 'tile' }, h('div', { style: { fontSize: '22px', height: '40px', display: 'grid', placeItems: 'center' } }, { 'Panel labels': 'A B', 'Scale bar': '⟞ 10 µm', Legend: '▦', Timeline: '•—•—•', 'Plate 96': '⣿⣿', 'Plate 24': '⠿⠿' }[name]), name);
     t.addEventListener('click', fn);
     g2.appendChild(t);
   }
@@ -226,7 +227,7 @@ export function initLinesPanel(app) {
   p.appendChild(h('p', { class: 'note' }, 'Pick a style, then drag on the canvas. Start or end on an object and the arrow sticks to it. Double-click an arrow to add a bend point.'));
   const g = h('div', { class: 'tile-grid' });
   for (const [name, opt] of ARROW_PRESETS) {
-    const t = h('div', { class: 'tile', title: name, html: arrowPreview(opt) }, name);
+    const t = h('button', { class: 'tile', title: name, html: arrowPreview(opt) }, name);
     t.addEventListener('click', () => app.setTool('arrow', opt));
     g.appendChild(t);
   }
@@ -235,7 +236,7 @@ export function initLinesPanel(app) {
   p.appendChild(h('p', { class: 'note' }, 'Pick a brush, then drag a path on the canvas (or click once for a straight segment). Edit points afterwards, or use the presets below.'));
   const g2 = h('div', { class: 'tile-grid wide' });
   for (const [kind, K] of Object.entries(POLYMER_KINDS)) {
-    const t = h('div', { class: 'tile', title: K.label, html: polymerPreview(kind) }, K.label);
+    const t = h('button', { class: 'tile', title: K.label, html: polymerPreview(kind) }, K.label);
     t.addEventListener('click', () => app.setTool('brush', { kind }));
     g2.appendChild(t);
   }
@@ -254,7 +255,7 @@ export function initLinesPanel(app) {
     ['mRNA', () => app.addPolymerShape('rna', 'wave')],
   ];
   for (const [name, fn] of pre) {
-    const t = h('div', { class: 'tile' }, name);
+    const t = h('button', { class: 'tile' }, name);
     t.style.minHeight = '44px';
     t.style.justifyContent = 'center';
     t.addEventListener('click', fn);
@@ -302,7 +303,7 @@ export function initUploadsPanel(app) {
   const p = $('#panel-uploads');
   p.classList.add('scroll');
   p.appendChild(h('h3', {}, 'Your images'));
-  const dz = h('div', { class: 'dropzone' }, h('div', { style: { fontSize: '26px' } }, '⇪'), h('div', {}, 'Click to choose files, or drop SVG / PNG / JPG anywhere on the canvas'));
+  const dz = h('button', { class: 'dropzone' }, h('div', { style: { fontSize: '26px' } }, '⇪'), h('div', {}, 'Click to choose files, or drop SVG / PNG / JPG anywhere on the canvas'));
   dz.addEventListener('click', () => app.cmd('import'));
   p.appendChild(dz);
   p.appendChild(h('p', { class: 'note' }, 'SVG files become fully editable and recolorable vector groups. Paste images or SVG code with Ctrl+V too. Add a credit line for each upload in the right panel so it shows up under Credits.'));
@@ -332,6 +333,7 @@ export function initCreditsPanel(app) {
     p.innerHTML = '';
     const credits = app.collectCredits();
     p.appendChild(h('h3', {}, 'Credits for this figure'));
+    p.appendChild(h('button', { class: 'btn', 'data-cmd': 'report' }, 'Credits and image history…'));
     if (!credits.length) {
       p.appendChild(h('p', { class: 'note' }, 'No library icons on the canvas yet. As you add icons, their authors and licenses appear here automatically.'));
       return;
@@ -352,7 +354,7 @@ export function initCreditsPanel(app) {
     }
     p.appendChild(ul);
     p.appendChild(h('h3', {}, 'Attribution text'));
-    const ta = h('textarea', { class: 'out', readonly: true });
+    const ta = h('textarea', { class: 'out', readonly: true, 'aria-label': 'Figure credits' });
     ta.value = app.creditText();
     p.appendChild(ta);
     const row = h('div', { class: 'btnrow' });

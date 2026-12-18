@@ -3,7 +3,7 @@
 //
 // Usage:
 //   node tools/build-library.mjs --bioicons <path to bioicons clone> \
-//        --healthicons <path to healthicons clone> --iconify <node_modules dir>
+//        --healthicons <healthicons dir> --maki <@mapbox/maki dir> --iconify <node_modules dir>
 //
 // Needs `svgo`, `@iconify/utils` and the @iconify-json packs listed below to be
 // resolvable from the --iconify directory. Original (project-drawn) icons in
@@ -43,11 +43,23 @@ const SOURCES = {
   'game-icons': { name: 'Game-icons.net', url: 'https://game-icons.net' },
   'fluent-emoji': { name: 'Fluent Emoji (Microsoft)', url: 'https://github.com/microsoft/fluentui-emoji' },
   openmoji: { name: 'OpenMoji', url: 'https://openmoji.org' },
+  maki: { name: 'Maki', url: 'https://github.com/mapbox/maki' },
 };
 
 const licIdx = Object.keys(LICENSES);
 const srcIdx = Object.keys(SOURCES);
 const icons = []; // [name, source, category, license, author, file, tags]
+// Refresh CC0 packs without requiring unrelated upstream checkouts.
+if (args.extend) {
+  const old = JSON.parse(fs.readFileSync(path.join(LIB, 'index.json'), 'utf8'));
+  Object.assign(SOURCES, old.sources);
+  for (const row of old.icons) {
+    const source = old.sourceKeys[row[1]];
+    if (['original', 'healthicons', 'maki'].includes(source)) continue;
+    if (!srcIdx.includes(source)) throw new Error('Unknown source ' + source);
+    icons.push([row[0], srcIdx.indexOf(source), row[2], licIdx.indexOf(old.licenseKeys[row[3]]), ...row.slice(4, 7)]);
+  }
+}
 let bytesIn = 0, bytesOut = 0, failed = 0;
 
 function slug(s) {
@@ -117,7 +129,7 @@ for (const m of fs.readdirSync(path.join(LIB, 'original')).filter((f) => /^manif
 }
 
 // ---- Bioicons
-if (args.bioicons) {
+if (args.bioicons && !args.extend) {
   const base = path.join(args.bioicons, 'static/icons');
   const list = JSON.parse(fs.readFileSync(path.join(base, 'icons.json'), 'utf8'));
   const authors = JSON.parse(fs.readFileSync(path.join(base, 'authors.json'), 'utf8'));
@@ -138,24 +150,47 @@ if (args.bioicons) {
 if (args.healthicons) {
   const base = path.join(args.healthicons, 'public/icons');
   const meta = JSON.parse(fs.readFileSync(path.join(base, 'meta-data.json'), 'utf8'));
-  const skip = new Set(['vehicles', 'typography', 'emotions']);
-  let n = 0;
+
   for (const e of meta) {
-    if (skip.has(e.category)) continue;
     for (const style of ['filled', 'outline']) {
       const src = path.join(base, 'svg', style, e.path + '.svg');
       if (!fs.existsSync(src)) continue;
       const svg = fs.readFileSync(src, 'utf8').replace(/currentColor/g, '#33475b');
       const rel = `healthicons/${style}/${e.path}.svg`;
-      writeIcon(rel, svg, 'h' + (n++).toString(36));
+      if (!writeIcon(rel, svg, 'health-' + slug(e.path) + '-' + style)) continue;
       const tags = (e.tags || []).filter((t) => !t.includes(':'));
       add(`${e.title}${style === 'outline' ? ' (outline)' : ''}`, 'healthicons', 'Health ' + pretty(e.category), 'cc0', 'Health Icons', rel, tags);
     }
   }
 }
 
+// Map symbols for field surveys, public health and study locations.
+if (args.maki) {
+  const dir = path.join(args.maki, 'icons');
+  for (const file of fs.readdirSync(dir).sort()) {
+    if (!file.endsWith('.svg')) continue;
+    const name = path.basename(file, '.svg');
+    const rel = 'maki/' + file;
+    if (writeIcon(rel, fs.readFileSync(path.join(dir, file), 'utf8'), 'maki-' + name))
+      add(pretty(name), 'maki', 'Map symbols', 'cc0', 'Mapbox', rel, ['cartography']);
+  }
+}
+if (args.extend) {
+  if (!args.maki || !args.healthicons) throw new Error('Supply both CC0 packs with --extend true.');
+  const old = JSON.parse(fs.readFileSync(path.join(LIB, 'index.json'), 'utf8'));
+  const order = new Map(old.icons.map((row, i) => [row[5], i]));
+  // Retain existing search tags when using an older release of an upstream pack.
+  for (const row of icons) {
+    const original = old.icons[order.get(row[5])];
+    if (original) row.splice(0, 7, ...original.slice(0, 7));
+  }
+  const paths = new Set(icons.map(row => row[5]));
+  for (const file of order.keys()) if (!paths.has(file)) throw new Error('Missing existing icon ' + file);
+  icons.sort((a, b) => (order.get(a[5]) ?? Infinity) - (order.get(b[5]) ?? Infinity));
+}
+
 // ---- Iconify packs: curated science-relevant subsets
-if (args.iconify) {
+if (args.iconify && !args.extend) {
   const TOK = new Set(`dna rna virus bacteria bacterium microbe microscope test tube flask vial pipette syringe pill pills capsule
     medical medicine heart lungs lung liver kidney kidneys stomach brain neuron skull bone bones tooth eye ear blood vein drop droplet
     chemical chemistry potion petri lab scientist beaker mushroom spore spores fungus plant leaf leaves sprout seedling seed flower

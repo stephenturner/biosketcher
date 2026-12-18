@@ -39,9 +39,13 @@ export function hint(msg) {
 export function dialog(build) {
   const d = $('#dialog');
   const body = $('#dialogBody');
+  body.onsubmit = null;
   body.innerHTML = '';
   build(body, () => d.close());
+  const title = body.querySelector('h2');
+  if (title) { title.id = 'dialogTitle'; d.setAttribute('aria-labelledby', title.id); }
   d.showModal();
+  body.scrollTop = 0;
   return d;
 }
 

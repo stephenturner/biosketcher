@@ -83,7 +83,7 @@ export function initPhyloPicPanel(app) {
         const contrib = it._links.contributor?.title || it.attribution || 'PhyloPic contributor';
         const lic = licenseKey(it._links.license.href);
         const data = { svg: it._links.vectorFile.href, name: node, author: it.attribution || contrib, license: lic, url: `https://www.phylopic.org/images/${it.uuid}` };
-        const cell = h('div', { class: 'cell', draggable: 'true', title: `${node}\n${data.author}\n${app.lib.licenses[lic]?.name || lic}` }, h('img', { src: thumb, loading: 'lazy', alt: node }));
+        const cell = h('button', { class: 'cell', draggable: 'true', title: `${node}\n${data.author}\n${app.lib.licenses[lic]?.name || lic}` }, h('img', { src: thumb, loading: 'lazy', alt: node }));
         cell.addEventListener('click', () => app.insertPhyloPic(data));
         cell.addEventListener('dragstart', (e) => e.dataTransfer.setData('application/x-biosketcher-phylopic', JSON.stringify(data)));
         grid.appendChild(cell);

@@ -1,0 +1,20 @@
+[
+  {
+    "id": "field-notes",
+    "name": "Field observations",
+    "desc": "Organism, measurements and a report",
+    "tags": ["ecology", "data", "workflow"],
+    "author": "BioSketcher",
+    "license": "CC0",
+    "figure": {
+      "width": 1200,
+      "height": 460,
+      "objects": [
+        {"id": "animal", "icon": "original/Organisms/mouse.svg", "label": "Observe"},
+        {"id": "measure", "icon": "original/Data_Computing/volcano-plot.svg", "label": "Compare"},
+        {"id": "report", "text": "Field report", "fill": "#145055"}
+      ],
+      "connections": ["animal -> measure", "measure -> report"]
+    }
+  }
+]

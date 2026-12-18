@@ -20,6 +20,7 @@
   <meta name="twitter:title" content="BioSketcher: free scientific illustration editor">
   <meta name="twitter:description" content="Draw cells, pathways and lab workflows in your browser with 5,000+ openly licensed icons.">
   <meta name="twitter:image" content="https://stephenturner.github.io/biosketcher/social.png">
+  <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/app.css">
 </head>
@@ -27,12 +28,16 @@
   <header class="topbar">
     <div class="brand"><img src="favicon.svg" alt="" width="22" height="22"><span>BioSketcher</span></div>
     <input id="docTitle" class="doc-title" value="Untitled figure" aria-label="Figure title" spellcheck="false">
-    <nav class="menus">
+    <button class="btn drawer" id="toggle-left" aria-expanded="false" aria-controls="library">Library</button>
+    <button class="btn drawer" id="toggle-right" aria-expanded="false" aria-controls="inspector">Properties</button>
+    <nav class="menus" aria-label="Editor commands">
       <div class="menu"><button>File</button>
         <div class="dropdown">
           <button data-cmd="new">New figure</button>
           <button data-cmd="open">Open project (.json)…</button>
           <button data-cmd="save">Save project (.json)</button>
+          <button data-cmd="versions">Named versions…</button>
+          <button data-cmd="offline">Offline access…</button>
           <button data-cmd="projects">Browser projects…</button>
           <hr>
           <button data-cmd="import">Import images / SVG…</button>
@@ -42,6 +47,11 @@
       </div>
       <div class="menu"><button>Edit</button>
         <div class="dropdown">
+          <button data-cmd="commands">Find a command… <kbd>Ctrl K</kbd></button>
+          <button data-cmd="eyedropper">Eyedropper</button>
+          <button data-cmd="copyStyle">Copy format</button>
+          <button data-cmd="pasteStyle">Paste format</button>
+          <hr>
           <button data-cmd="undo">Undo <kbd>Ctrl Z</kbd></button>
           <button data-cmd="redo">Redo <kbd>Ctrl Shift Z</kbd></button>
           <hr>
@@ -56,6 +66,26 @@
           <button data-cmd="ungroup">Ungroup <kbd>Ctrl Shift G</kbd></button>
         </div>
       </div>
+      <div class="menu"><button>Figure</button>
+        <div class="dropdown">
+          <button data-cmd="science">Scientific diagrams…</button>
+          <button data-cmd="teach">Present and teach…</button>
+          <button data-cmd="csv">Illustration from CSV…</button>
+          <button data-cmd="code">Figure from code…</button>
+          <hr>
+          <button data-cmd="accessibility">Accessibility…</button>
+          <button data-cmd="report">Credits and image history…</button>
+          <button data-cmd="preflight">Publication preflight…</button>
+          <button data-cmd="styles">Global styles…</button>
+          <button data-cmd="panels">Assemble panels…</button>
+          <button data-cmd="replacePlot">Replace plot…</button>
+          <hr>
+          <button data-cmd="components">My collections…</button>
+          <button data-cmd="crop">Crop and mask…</button>
+          <button data-cmd="curve">Curved text…</button>
+          <button data-cmd="equation">Equation…</button>
+        </div>
+      </div>
       <div class="menu"><button>View</button>
         <div class="dropdown">
           <button data-cmd="zoomFit">Zoom to fit <kbd>Shift 1</kbd></button>
@@ -68,6 +98,7 @@
       </div>
       <div class="menu"><button>Help</button>
         <div class="dropdown">
+          <button data-cmd="welcome">Getting started…</button>
           <button data-cmd="shortcuts">Keyboard shortcuts</button>
           <button data-cmd="about">About &amp; licenses</button>
         </div>
@@ -99,8 +130,8 @@
   </header>
 
   <div class="main">
-    <aside class="sidebar left">
-      <nav class="tabs" role="tablist">
+    <aside id="library" class="sidebar left" aria-label="Library">
+      <nav class="tabs" role="tablist" aria-label="Library" aria-orientation="vertical">
         <button class="tab active" data-tab="icons" title="Icons"><svg viewBox="0 0 24 24"><circle cx="8" cy="8" r="4"/><rect x="13" y="13" width="7" height="7" rx="1"/><path d="M14 4l5 6h-10z" transform="translate(0 0)"/></svg><span>Icons</span></button>
         <button class="tab" data-tab="shapes" title="Shapes"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="1"/><circle cx="17" cy="7" r="4"/><path d="M7 14l4 7H3z"/><path d="M17 13l1.8 3.6 4 .6-2.9 2.8.7 4-3.6-1.9-3.6 1.9.7-4-2.9-2.8 4-.6z" transform="scale(.85) translate(3 1)"/></svg><span>Shapes</span></button>
         <button class="tab" data-tab="lines" title="Lines, arrows and brushes"><svg viewBox="0 0 24 24"><path d="M3 18c4-8 8 2 12-6s4-6 6-6"/><circle cx="6" cy="6" r="1.6"/><circle cx="10" cy="5" r="1.6"/><circle cx="14" cy="6" r="1.6"/></svg><span>Lines</span></button>
@@ -112,7 +143,7 @@
       </nav>
       <div class="panel" id="panel-icons">
         <div class="search">
-          <input id="iconSearch" type="search" placeholder="Search icons: T cell, mice, pipette…" autocomplete="off">
+          <input id="iconSearch" aria-label="Search icons" type="search" placeholder="Search icons: T cell, mice, pipette…" autocomplete="off">
         </div>
         <div class="filters">
           <select id="iconCategory" aria-label="Topic"><option value="">All topics</option></select>
@@ -136,8 +167,9 @@
       <div class="panel hidden" id="panel-credits"></div>
     </aside>
 
-    <section class="stage" id="stage">
-      <canvas id="c"></canvas>
+    <main class="stage" id="stage">
+      <canvas id="c" aria-label="Figure canvas"></canvas>
+      <button class="btn" id="previewMode" hidden></button>
       <div class="stage-hint" id="stageHint"></div>
       <div class="zoombar">
         <button data-cmd="zoomOut" title="Zoom out">−</button>
@@ -145,9 +177,9 @@
         <button data-cmd="zoomIn" title="Zoom in">+</button>
       </div>
       <div class="drop-overlay" id="dropOverlay">Drop SVG, PNG or JPG files to add them</div>
-    </section>
+    </main>
 
-    <aside class="sidebar right">
+    <aside id="inspector" class="sidebar right" aria-label="Properties and layers">
       <div class="props" id="props"></div>
       <div class="layers">
         <div class="layers-head"><span>Layers</span></div>
@@ -157,8 +189,10 @@
   </div>
 
   <dialog id="dialog"><form method="dialog" id="dialogBody"></form></dialog>
-  <div class="toast" id="toast"></div>
+  <div class="toast" role="status" id="toast"></div>
 
+  <script src="vendor/jszip.min.js"></script>
+  <script src="vendor/pptxgen.min.js"></script>
   <script src="vendor/fabric.min.js"></script>
   <script src="vendor/jspdf.umd.min.js"></script>
   <script src="vendor/svg2pdf.umd.min.js"></script>

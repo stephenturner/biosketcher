@@ -10,9 +10,9 @@ export const ARTBOARD_PRESETS = [
   ['Slide 16:9', 1920, 1080],
   ['Slide 4:3', 1600, 1200],
   ['Square', 1200, 1200],
-  ['Journal 1-col (89 mm)', 1051, 788],
-  ['Journal 1.5-col (120 mm)', 1417, 1063],
-  ['Journal 2-col (183 mm)', 2161, 1300],
+  ['Journal 1-col (89 mm)', 1051, 788, 89],
+  ['Journal 1.5-col (120 mm)', 1417, 1063, 120],
+  ['Journal 2-col (183 mm)', 2161, 1300, 183],
   ['Graphical abstract', 1200, 1200],
   ['Letter portrait', 1275, 1650],
   ['A4 portrait', 1240, 1754],
@@ -27,7 +27,7 @@ function colorInput(value, onInput, { allowNone = false } = {}) {
   let hex = '#000000';
   try { if (!isNone) hex = '#' + new fabric.Color(value).toHex().toLowerCase(); } catch (e) { /* gradient */ }
   wrap.style.background = isNone ? '' : hex;
-  const inp = h('input', { type: 'color', value: hex });
+  const inp = h('input', { type: 'color', value: hex, 'aria-label': 'Color ' + hex });
   inp.addEventListener('input', () => { wrap.classList.remove('none'); wrap.style.background = inp.value; onInput(inp.value, false); });
   inp.addEventListener('change', () => onInput(inp.value, true));
   if (allowNone) wrap.addEventListener('contextmenu', (e) => { e.preventDefault(); wrap.classList.add('none'); wrap.style.background = ''; onInput(null, true); });
@@ -45,7 +45,11 @@ function presets(onPick) {
   return d;
 }
 
-function row(label, ...kids) { return h('div', { class: 'row' }, h('label', {}, label), ...kids); }
+function row(label, ...kids) {
+  const r = h('div', { class: 'row' }, h('label', {}, label), ...kids);
+  for (const input of r.querySelectorAll('input,select')) if (!input.closest('label')) input.setAttribute('aria-label', label);
+  return r;
+}
 
 function num(value, onChange, { step = 1, min, max } = {}) {
   const i = h('input', { type: 'number', value: Math.round(value * 100) / 100, step, min, max });
@@ -108,7 +112,8 @@ export function initProps(app) {
     root.append(h('h4', {}, 'Canvas'));
     root.append(row('Size', select([['', 'Choose preset…'], ...ARTBOARD_PRESETS.map((p) => [p.join('|'), `${p[0]}`])], '', (v) => {
       if (!v) return;
-      const [, w, hh] = v.split('|');
+      const [, w, hh, mm] = v.split('|');
+      A.mm = mm ? +mm : undefined;
       editor.setArtboard({ width: +w, height: +hh });
       editor.zoomToFit();
       render();
@@ -121,7 +126,12 @@ export function initProps(app) {
     root.append(row('Background', colorInput(tr ? '#ffffff' : A.background, (v) => editor.setArtboard({ background: v })),
       h('label', { style: { width: 'auto', display: 'flex', gap: '4px', alignItems: 'center', fontSize: '12px' } },
         (() => { const cb = h('input', { type: 'checkbox', checked: tr }); cb.addEventListener('change', () => { editor.setArtboard({ background: cb.checked ? 'transparent' : '#ffffff' }); render(); }); return cb; })(), 'Transparent')));
-    root.append(h('h4', {}, 'Getting started'));
+    root.append(h('h4', {}, 'Figure tools'), h('div', { class: 'btnrow' },
+      h('button', { class: 'btn small', 'data-cmd': 'panels' }, 'Assemble panels'),
+      h('button', { class: 'btn small', 'data-cmd': 'styles' }, 'Global styles'),
+      h('button', { class: 'btn small', 'data-cmd': 'preflight' }, 'Preflight'),
+      h('button', { class: 'btn small', 'data-cmd': 'commands' }, 'All commands')));
+    root.append(h('button', { class: 'btn small', 'data-cmd': 'welcome' }, 'Getting started…'));
     root.append(h('div', { class: 'empty', html: `<ul>
       <li>Search the <b>Icons</b> tab and click or drag an icon onto the canvas.</li>
       <li>Select an icon to <b>recolor</b> it: change each color, or tint the whole icon.</li>
@@ -134,6 +144,8 @@ export function initProps(app) {
   // ----- multi-selection -----
   function renderMulti(objs) {
     root.append(h('div', { class: 'title' }, `${objs.length} objects`));
+    root.append(h('div', { class: 'btnrow' }, h('button', { class: 'btn small', 'data-cmd': 'panels' }, 'Assemble panels'),
+      h('button', { class: 'btn small', 'data-cmd': 'components' }, 'Save selection')));
     root.append(h('h4', {}, 'Align'));
     root.append(h('div', { class: 'btnrow' },
       ib('alignL', 'Align left', () => editor.align('left')), ib('alignC', 'Align centers', () => editor.align('hcenter')), ib('alignR', 'Align right', () => editor.align('right')),
@@ -164,11 +176,13 @@ export function initProps(app) {
   // ----- single object -----
   function renderSingle(o) {
     const meta = o.meta || {};
-    const nameIn = h('input', { type: 'text', value: o.name || defaultName(o), style: { fontWeight: 600, border: '1px solid transparent', padding: '3px 4px', width: '100%', borderRadius: '5px' } });
+    const nameIn = h('input', { type: 'text', 'aria-label': 'Layer name', value: o.name || defaultName(o), style: { fontWeight: 600, border: '1px solid transparent', padding: '3px 4px', width: '100%', borderRadius: '5px' } });
     nameIn.addEventListener('change', () => { o.name = nameIn.value; commit(); app.renderLayers(); });
     root.append(nameIn);
     root.append(h('div', { class: 'sub' }, typeLabel(o)));
 
+    if (o.lettering) root.append(h('button', { class: 'btn', 'data-cmd': o.lettering.math ? 'equation' : 'curve' }, o.lettering.math ? 'Edit equation' : 'Edit curved text'));
+    if (meta.kind === 'upload') root.append(h('button', { class: 'btn', 'data-cmd': 'replacePlot' }, 'Replace plot…'));
     if (o.type === 'connector') connectorProps(o);
     else if (o.type === 'polymer') polymerProps(o);
     else if (o.type === 'textbox' || o.type === 'i-text') textProps(o);
@@ -387,7 +401,7 @@ export function initProps(app) {
   }
 
   function imageProps(o) {
-    root.append(h('h4', {}, 'Image'));
+    root.append(h('h4', {}, 'Image'), h('button', { class: 'btn small', 'data-cmd': 'crop' }, 'Crop and mask…'));
     if (o.meta?.kind === 'icon') root.append(h('div', { class: 'sub' }, 'This icon uses SVG features the editor cannot split into parts, so it is placed as an embedded vector image. It stays sharp in SVG and PDF export, but cannot be recolored.'));
     const has = (t) => (o.filters || []).some((f) => f.type === t);
     const toggle = (type, make) => {
@@ -476,20 +490,26 @@ export function initLayers(app) {
   const ul = $('#layerList');
   let dragIdx = null;
   function render() {
-    ul.innerHTML = '';
+    const focused = document.activeElement.closest('#layerList li');
+    const index = focused ? [...focused.children].indexOf(document.activeElement) : -1;
+    const fragment = document.createDocumentFragment();
     const objs = c.getObjects();
     const sel = new Set(editor.selected());
     for (let i = objs.length - 1; i >= 0; i--) {
       const o = objs[i];
       const li = h('li', { class: (sel.has(o) ? 'sel' : '') + (o.hiddenLayer ? ' hiddenl' : ''), draggable: 'true' });
+      li.dataset.uid = o.uid;
       const th = h('span', { class: 'thumb' });
-      if (o.meta?.file && lib.byFile.get(o.meta.file)) th.appendChild(h('img', { src: lib.url(lib.byFile.get(o.meta.file)), loading: 'lazy' }));
+      if (o.meta?.file && lib.byFile.get(o.meta.file)) th.appendChild(h('img', { src: lib.url(lib.byFile.get(o.meta.file)), alt: '', loading: 'lazy' }));
       else th.textContent = { textbox: 'T', connector: '→', polymer: '≋', image: '▣', group: '⧉', path: '✎' }[o.type] || '◼';
-      const nm = h('span', { class: 'nm' }, o.name || (o.type === 'textbox' ? (o.text || '').slice(0, 30) : o.type));
+      const nm = h('button', { class: 'nm', 'aria-pressed': String(sel.has(o)) }, o.name || (o.type === 'textbox' ? (o.text || '').slice(0, 30) : o.type));
       const eye = h('button', { class: 'lb' + (o.hiddenLayer ? ' on' : ''), title: 'Show / hide', html: o.hiddenLayer ? ICONS.eyeOff : ICONS.eye });
       eye.addEventListener('click', (e) => { e.stopPropagation(); o.hiddenLayer = !o.hiddenLayer; o.visible = !o.hiddenLayer; if (o.hiddenLayer) c.discardActiveObject(); c.requestRenderAll(); editor._changed('vis'); render(); });
       const lk = h('button', { class: 'lb' + (o.locked ? ' on' : ''), title: 'Lock / unlock', html: o.locked ? ICONS.lock : ICONS.unlock });
       lk.addEventListener('click', (e) => { e.stopPropagation(); editor.setLocked(o, !o.locked); render(); });
+      eye.setAttribute('aria-label', (o.hiddenLayer ? 'Show ' : 'Hide ') + nm.textContent);
+      lk.setAttribute('aria-label', (o.locked ? 'Unlock ' : 'Lock ') + nm.textContent);
+      nm.onkeydown = e => { if (e.key === 'F2') { e.preventDefault(); li.dispatchEvent(new Event('dblclick')); } };
       li.append(th, nm, eye, lk);
       li.addEventListener('click', (e) => {
         if (o.locked || o.hiddenLayer) return;
@@ -525,14 +545,24 @@ export function initLayers(app) {
         editor._changed('order');
         render();
       });
-      ul.appendChild(li);
+      fragment.appendChild(li);
     }
+    ul.replaceChildren(fragment);
+    if (index >= 0) [...ul.children].find(li => li.dataset.uid === focused.dataset.uid)?.children[index]?.focus({ preventScroll: true });
     if (!objs.length) ul.appendChild(h('li', { style: { color: '#7a8696', cursor: 'default' } }, 'Nothing on the canvas yet'));
   }
   let t;
   const soon = () => { clearTimeout(t); t = setTimeout(render, 60); };
   editor.addEventListener('changed', soon);
-  editor.addEventListener('selection', soon);
+  editor.addEventListener('selection', () => {
+    const selected = new Set(editor.selected().map(o => o.uid));
+    for (const li of ul.children) {
+      const active = selected.has(li.dataset.uid);
+      if (li.classList.contains('sel') === active) continue;
+      li.classList.toggle('sel', active);
+      li.querySelector('.nm')?.setAttribute('aria-pressed', String(active));
+    }
+  });
   app.renderLayers = render;
   render();
 }

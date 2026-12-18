@@ -1,6 +1,8 @@
 /* global fabric */
 // Starter figures built from the original (CC0) icon set and the editor primitives.
 import { h, $, toast } from './dom.js';
+import { diagrams } from './science.js';
+import { scientific } from './diagrams.js';
 import { makeAttachment } from './pathobjects.js';
 
 const INK = '#1e2b3a', SUB = '#5b6878';
@@ -258,39 +260,63 @@ export const TEMPLATES = [
 export function initTemplatesPanel(app) {
   const p = $('#panel-templates');
   p.classList.add('scroll');
-  p.appendChild(h('h3', {}, 'Start from a template'));
-  p.appendChild(h('p', { class: 'note' }, 'Templates replace the current canvas (it stays in undo history). Every element stays editable.'));
-  const g = h('div', { class: 'tile-grid wide' });
-  for (const t of TEMPLATES) {
-    const tile = h('div', { class: 'tile', style: { cursor: 'pointer', alignItems: 'stretch', textAlign: 'left', padding: '10px' } },
-      h('b', { style: { color: '#1e2b3a', fontSize: '12.5px' } }, t.name), h('span', { style: { color: '#7a8696', fontSize: '11px' } }, t.desc));
-    tile.addEventListener('click', () => app.loadTemplate(t.id));
-    g.appendChild(tile);
+  const search = h('input', { class: 'search-list', type: 'search', placeholder: 'Search templates…', 'aria-label': 'Search templates' });
+  const list = h('div', { class: 'gallery' });
+  const tags = ['genomics', 'cell biology', 'genomics', 'microbiology', 'immunology', 'studies', 'studies', 'genomics', 'cell biology', 'layouts'];
+  const entries = TEMPLATES.map((t, i) => ({ ...t, tags: [tags[i]], author: 'BioSketcher', license: 'CC0' }));
+  for (const [mode, [name, desc]] of Object.entries(diagrams)) {
+    entries.push({ id: 'diagram-' + mode, mode, name, desc, tags: ['interactive examples'], author: 'BioSketcher', license: 'CC0' });
   }
-  p.appendChild(g);
-
+  const category = h('select', { class: 'search-list', 'aria-label': 'Template collection' }, h('option', { value: '' }, 'All collections'));
+  function render() {
+    list.replaceChildren();
+    for (const t of entries) {
+      if (category.value && !t.tags.includes(category.value)) continue;
+      const terms = [t.name, t.desc, t.author, t.license, ...t.tags].join(' ').toLowerCase();
+      if (!search.value.toLowerCase().split(/\s+/).every(q => terms.includes(q))) continue;
+      const tile = h('button', { class: 'tile', onclick: () => app.loadTemplate(t.id) },
+        h('img', { loading: 'lazy', src: 'gallery/' + t.id + '.png', alt: '' }),
+        h('b', {}, t.name), h('span', {}, t.desc), h('small', {}, [...t.tags, t.author, t.license].join(' · ')));
+      list.append(tile);
+    }
+    if (!list.children.length) list.append(h('p', { class: 'note' }, 'No matching templates.'));
+  }
+  p.append(h('h3', {}, 'Template gallery'), search, category, h('p', { class: 'note' }, 'Templates replace the canvas in one undo step. Interactive examples open editable input first.'), list);
+  search.oninput = category.onchange = render;
+  const gallery = fetch('gallery/index.json').then(r => r.json()).then(items => entries.push(...items))
+    .catch(() => toast('Additional templates unavailable.')).finally(() => {
+      for (const tag of [...new Set(entries.flatMap(t => t.tags))].sort()) category.add(new Option(tag, tag));
+      render();
+    });
   app.loadTemplate = async (id) => {
-    const t = TEMPLATES.find((x) => x.id === id);
+    await gallery;
+    const t = entries.find(x => x.id === id);
     if (!t) return;
+    if (t.mode) return scientific(app, t.mode);
+    if (t.figure) {
+      try { await app.buildFigure({ ...t.figure, title: t.name }); }
+      catch (e) { toast(e.message); }
+      return;
+    }
     const { editor } = app;
+    editor.flushHistory();
     editor.snapshot();
+    const before = editor.toJSON();
     editor._muted++;
     editor.canvas.clear();
-    editor.artboard.width = t.w;
-    editor.artboard.height = t.h;
-    editor.artboard.background = '#ffffff';
+    editor.artboard = { width: t.w, height: t.h, background: '#ffffff' };
     const T = api(app);
     T._editor = editor;
     try {
       await t.build(T);
     } catch (e) {
-      console.error(e);
+      await editor.loadJSON(before, { keepHistory: true });
       toast('Template failed: ' + e.message);
-    }
-    editor._muted--;
+      return;
+    } finally { editor._muted--; }
     editor.updateAttachments();
     editor.canvas.discardActiveObject();
-    document.querySelector('#docTitle').value = t.name;
+    $('#docTitle').value = t.name;
     editor.zoomToFit();
     editor.snapshot();
     editor._emit('changed');

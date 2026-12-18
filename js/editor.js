@@ -1,4 +1,6 @@
 /* global fabric */
+import { PROJECT_VERSION, migrateProject } from './project.js';
+import { trackEdits } from './access.js';
 import { resolveAttachment, buildPointControls } from './pathobjects.js';
 
 export const SAVE_PROPS = ['uid', 'meta', 'name', 'iconColors', 'selectable', 'evented', 'lockMovementX', 'lockMovementY', 'lockRotation', 'lockScalingX', 'lockScalingY', 'hasControls', 'locked', 'hiddenLayer'];
@@ -101,7 +103,7 @@ export class Editor extends EventTarget {
       this._emit('zoom');
     });
     c.on('mouse:down', (opt) => {
-      const e = opt.e;
+      const e = opt.e.changedTouches?.[0] || opt.e;
       if (this._spaceDown || e.button === 1 || this.mode === 'pan') {
         this._panning = { x: e.clientX, y: e.clientY };
         c.selection = false;
@@ -112,7 +114,7 @@ export class Editor extends EventTarget {
     });
     c.on('mouse:move', (opt) => {
       if (this._panning) {
-        const e = opt.e, v = c.viewportTransform;
+        const e = opt.e.changedTouches?.[0] || opt.e, v = c.viewportTransform;
         v[4] += e.clientX - this._panning.x;
         v[5] += e.clientY - this._panning.y;
         this._panning = { x: e.clientX, y: e.clientY };
@@ -131,7 +133,7 @@ export class Editor extends EventTarget {
       if (this.mode !== 'select' && this._toolUp) this._toolUp(opt);
     });
     window.addEventListener('keydown', (e) => {
-      if (e.code === 'Space' && !this._isTyping(e)) { this._spaceDown = true; c.defaultCursor = 'grab'; e.preventDefault(); }
+      if (e.code === 'Space' && !this._isTyping(e) && !e.target.closest('button, dialog, summary')) { this._spaceDown = true; c.defaultCursor = 'grab'; e.preventDefault(); }
     });
     window.addEventListener('keyup', (e) => {
       if (e.code === 'Space') { this._spaceDown = false; c.defaultCursor = 'default'; }
@@ -357,18 +359,31 @@ export class Editor extends EventTarget {
   // ---------- history ----------
   toJSON() {
     const json = this.canvas.toJSON(SAVE_PROPS);
-    return { app: 'BioSketcher', version: 1, artboard: { ...this.artboard }, canvas: json };
+    return { app: 'BioSketcher', version: PROJECT_VERSION, title: this.getTitle?.(), artboard: { ...this.artboard }, canvas: json };
   }
 
   async loadJSON(data, { keepHistory = false } = {}) {
+    const project = migrateProject(data);
+    function check(o) {
+      const klass = fabric.util.getKlass(o.type);
+      if (!klass?.fromObject) throw new Error('Unsupported object type ' + o.type);
+      if (o.objects) o.objects.forEach(check);
+      if (o.clipPath) check(o.clipPath);
+    }
+    project.canvas.objects.forEach(check);
     this._muted++;
-    const json = data.canvas || data;
-    if (data.artboard) Object.assign(this.artboard, data.artboard);
-    await new Promise((res) => this.canvas.loadFromJSON(json, res));
-    this.canvas.getObjects().forEach((o) => { if (o.type === 'connector' || o.type === 'polymer') buildPointControls(o); });
-    this.canvas.renderAll();
-    this._muted--;
-    if (!keepHistory) { this.history = [JSON.stringify(this.toJSON())]; this.future = []; }
+    try {
+      await new Promise(resolve => this.canvas.loadFromJSON(project.canvas, resolve));
+      this.artboard = project.artboard;
+      if (project.title) this._emit('title', project.title);
+      for (const o of this.canvas.getObjects()) {
+        if (o.type === 'connector' || o.type === 'polymer') buildPointControls(o);
+      }
+      this.canvas.renderAll();
+    } finally { this._muted--; }
+    const restored = this.toJSON();
+    trackEdits(this, restored.canvas.objects, true);
+    if (!keepHistory) { this.history = [JSON.stringify(restored)]; this.future = []; }
     this._emit('changed');
     this._emit('artboard');
   }
@@ -400,15 +415,26 @@ export class Editor extends EventTarget {
 
   snapshot() {
     if (this._muted) return;
-    const s = JSON.stringify(this.toJSON());
+    const data = this.toJSON();
+    trackEdits(this, data.canvas.objects);
+    const s = JSON.stringify(data);
     if (this.history[this.history.length - 1] === s) return;
     this.history.push(s);
-    if (this.history.length > 60) this.history.shift();
+    // Bound retained snapshots for projects with several embedded images.
+    let bytes = 0;
+    for (let i = this.history.length - 1; i >= 0; i--) {
+      bytes += this.history[i].length * 2;
+      if (this.history.length - i > 60 || (bytes > 96000000 && i < this.history.length - 2)) {
+        this.history.splice(0, i + 1);
+        break;
+      }
+    }
     this.future = [];
     this._emit('history');
   }
 
   async undo() {
+    this.flushHistory();
     if (this.history.length < 2) return;
     this.future.push(this.history.pop());
     await this.loadJSON(JSON.parse(this.history[this.history.length - 1]), { keepHistory: true });
@@ -416,6 +442,7 @@ export class Editor extends EventTarget {
   }
 
   async redo() {
+    this.flushHistory();
     if (!this.future.length) return;
     const s = this.future.pop();
     this.history.push(s);
@@ -434,7 +461,7 @@ export class Editor extends EventTarget {
     this.canvas.add(obj);
     obj.setCoords();
     if (select) this.canvas.setActiveObject(obj);
-    this.canvas.requestRenderAll();
+    if (!this._muted) this.canvas.requestRenderAll();
     return obj;
   }
 

@@ -1,33 +1,18 @@
 // End-to-end check of the editor in headless Chromium. Starts its own static server.
 //   node tests/e2e.js            (needs Playwright with Chromium)
 // Exits non-zero on any failed check or any page error.
-const { chromium } = require('playwright');
-const http = require('http');
-const fs = require('fs');
-const path = require('path');
-
-const ROOT = path.join(__dirname, '..');
-const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png' };
-
-function serve() {
-  return new Promise((resolve) => {
-    const s = http.createServer((req, res) => {
-      const f = path.join(ROOT, decodeURIComponent(new URL(req.url, 'http://x').pathname));
-      if (!f.startsWith(ROOT) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { res.writeHead(404); return res.end(); }
-      res.writeHead(200, { 'Content-Type': TYPES[path.extname(f)] || 'application/octet-stream' });
-      fs.createReadStream(f).pipe(res);
-    });
-    s.listen(0, '127.0.0.1', () => resolve(s));
-  });
-}
+const browser = process.env.BROWSER || 'chromium';
+const engine = require('playwright')[browser];
+const { serve } = require('./server.js');
+const visual = require('./visual.js');
 
 (async () => {
   const server = await serve();
-  const url = `http://127.0.0.1:${server.address().port}/index.html`;
-  const b = await chromium.launch();
+  const url = `http://127.0.0.1:${server.address().port}/biosketcher/index.html`;
+  const b = await engine.launch({ timeout: 45000, channel: browser === 'chromium' ? process.env.PLAYWRIGHT_CHANNEL : undefined });
   const p = await b.newPage({ viewport: { width: 1500, height: 900 } });
   const errs = [];
-  p.on('pageerror', (e) => errs.push(e.message));
+  p.on('pageerror', (e) => { console.error(e); errs.push(e.message); });
   p.on('console', (m) => { if (m.type() === 'error') errs.push(m.text()); });
   let fail = 0;
   const check = (name, ok, info = '') => { if (!ok) fail++; console.log(`${ok ? 'ok  ' : 'FAIL'} ${name} ${info}`); };
@@ -90,15 +75,27 @@ function serve() {
   check('project round trip', rt[0] === rt[1], rt.join(' -> '));
 
   // every template builds
-  for (const id of ['rnaseq', 'signaling', 'crispr', 'virus', 'tcell', 'timeline', 'screen', 'scrna', 'cell', 'layout']) {
+  const templates = await p.evaluate(async () => {
+    const { TEMPLATES } = await import('./js/templates.js');
+    const extra = await (await fetch('gallery/index.json')).json();
+    return [...TEMPLATES, ...extra].map(({ id, name }) => ({ id, name }));
+  });
+  check('unique template IDs', new Set(templates.map(t => t.id)).size === templates.length);
+  for (const { id, name } of templates) {
+    if (!/^[a-z0-9-]+$/.test(id)) throw new Error('Invalid gallery slug');
     await p.evaluate((id) => app.loadTemplate(id), id);
-    await p.waitForTimeout(500);
-    check(`template ${id}`, (await n()) > 3);
+    check(`template ${id}`, await p.evaluate(name => app.title() === name, name) && (await n()) > 0);
+    const preview = await p.evaluate(async () => (await import('./js/export.js')).toPNG(app.editor, { scale: 440 / app.editor.artboard.width }));
+    await visual(p, check, id, preview);
   }
 
+  await require('./advanced.js')(p, check, browser);
+  await require('./figures.js')(p, check, () => {
+    server.close();
+    server.closeAllConnections();
+  });
   check('no page errors', !errs.length, errs.slice(0, 5).join(' | '));
   await b.close();
-  server.close();
   console.log(fail ? `\n${fail} failed` : '\nall passed');
   process.exit(fail ? 1 : 0);
-})();
+})().catch(e => { console.error(e); process.exit(1); });

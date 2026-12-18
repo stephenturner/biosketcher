@@ -1,0 +1,79 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "BioSketcher figure recipe",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["objects"],
+  "properties": {
+    "title": { "$ref": "#/$defs/text" },
+    "alt": { "type": "string", "maxLength": 1000 },
+    "width": { "$ref": "#/$defs/dimension" },
+    "height": { "$ref": "#/$defs/dimension" },
+    "layout": { "enum": ["horizontal", "vertical"] },
+    "background": { "anyOf": [{ "const": "transparent" }, { "$ref": "#/$defs/color" }] },
+    "objects": { "type": "array", "minItems": 1, "maxItems": 400, "items": { "$ref": "#/$defs/node" } },
+    "connections": { "type": "array", "maxItems": 400, "items": { "$ref": "#/$defs/edge" } }
+  },
+  "$defs": {
+    "text": { "type": "string", "minLength": 1, "maxLength": 1000, "pattern": "\\S" },
+    "id": { "type": "string", "maxLength": 1000, "pattern": "^[A-Za-z0-9_.-]+$" },
+    "dimension": { "type": "integer", "minimum": 64, "maximum": 12000 },
+    "length": { "type": "number", "minimum": 0.000001, "maximum": 12000 },
+    "position": { "type": "number", "minimum": 0, "maximum": 12000 },
+    "color": { "type": "string", "pattern": "^#[a-fA-F0-9]{6}$" },
+    "node": {
+      "type": "object",
+      "required": ["id"],
+      "additionalProperties": false,
+      "oneOf": [
+        { "required": ["icon"] }, { "required": ["text"] }, { "required": ["shape"] },
+        { "required": ["points"] }, { "required": ["layer"] }
+      ],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "text": { "$ref": "#/$defs/text" },
+        "icon": { "$ref": "#/$defs/text" },
+        "silhouette": { "$ref": "#/$defs/color" },
+        "shape": { "enum": ["rect", "ellipse"] },
+        "points": {
+          "type": "array", "minItems": 2, "maxItems": 2000,
+          "items": { "type": "array", "minItems": 2, "maxItems": 2, "items": { "$ref": "#/$defs/position" } }
+        },
+        "layer": { "$ref": "#/$defs/text", "description": "Existing object UID in the open local project." },
+        "label": { "$ref": "#/$defs/text" },
+        "x": { "$ref": "#/$defs/position" },
+        "y": { "$ref": "#/$defs/position" },
+        "size": { "$ref": "#/$defs/length" },
+        "width": { "$ref": "#/$defs/length" },
+        "height": { "$ref": "#/$defs/length" },
+        "fontSize": { "type": "number", "minimum": 1, "maximum": 500 },
+        "fill": { "$ref": "#/$defs/color" },
+        "stroke": { "$ref": "#/$defs/color" },
+        "strokeWidth": { "type": "number", "minimum": 0, "maximum": 200 },
+        "align": { "enum": ["left", "center", "right", "justify"] },
+        "angle": { "type": "number", "minimum": -360, "maximum": 360 },
+        "opacity": { "type": "number", "minimum": 0, "maximum": 1 },
+        "bold": { "type": "boolean" },
+        "italic": { "type": "boolean" },
+        "reveal": { "type": "integer", "minimum": 0, "maximum": 99 },
+        "explanation": { "$ref": "#/$defs/text" }
+      }
+    },
+    "edge": {
+      "oneOf": [
+        { "type": "string", "pattern": "^[A-Za-z0-9_.-]+\\s*->\\s*[A-Za-z0-9_.-]+$" },
+        {
+          "type": "object", "additionalProperties": false, "required": ["from", "to"],
+          "properties": {
+            "from": { "$ref": "#/$defs/id" },
+            "to": { "$ref": "#/$defs/id" },
+            "head": { "enum": ["none", "arrow", "open", "bar", "circle", "square", "diamond"] },
+            "route": { "enum": ["straight", "elbow", "down"] },
+            "stroke": { "$ref": "#/$defs/color" },
+            "strokeWidth": { "type": "number", "minimum": 0.1, "maximum": 200 }
+          }
+        }
+      ]
+    }
+  }
+}

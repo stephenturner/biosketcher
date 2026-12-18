@@ -1,16 +1,27 @@
 /* global fabric */
 import './pathobjects.js';
+import { scientific } from './diagrams.js';
+import { teach } from './teaching.js';
+import { welcome, navigation } from './navigation.js';
+import { initCode } from './spec.js';
+import { accessibility, report } from './access.js';
+import { csv } from './csv.js';
+import { preflight, styles } from './print.js';
+import { panels, replacePlot, readPlot } from './assembly.js';
+import { quickCommands } from './quick.js';
+import { offline } from './offline.js';
+import { change, field, number } from './workspace.js';
 import { Editor, newUid, SAVE_PROPS } from './editor.js';
 import { Library, svgToObject, rememberColors } from './library.js';
 import { h, $, $$, toast, hint, dialog } from './dom.js';
 import { initIconsPanel, initShapesPanel, initLinesPanel, initTextPanel, initUploadsPanel, initCreditsPanel, DEFAULT_STYLE } from './panels.js';
 import { initProps, initLayers, ARTBOARD_PRESETS } from './props.js';
-import { toPNG, toSVG, toPDF, download, projectBlob, pickFile, idbGet, idbSet, idbKeys, idbDel } from './export.js';
+import { exportBounds, toPNG, toSVG, toPDF, download, projectBlob, pickFile, idbGet, idbSet, idbKeys, idbDel } from './export.js';
 import { POLYMER_KINDS, buildPointControls } from './pathobjects.js';
 import { initTemplatesPanel } from './templates.js';
 import { initPhyloPicPanel } from './phylopic.js';
 
-SAVE_PROPS.push('of', 'os', 'ofg');
+SAVE_PROPS.push('reveal', 'explanation', 'lettering', 'panelId', 'edits', 'of', 'os', 'ofg');
 
 // Fabric 5.3 sets textBaseline = 'alphabetical', which newer browsers reject; map it to 'alphabetic'.
 (() => {
@@ -347,25 +358,33 @@ app.addCreditLine = () => {
   c.requestRenderAll();
 };
 
+app.replaceObject = (old, obj, fit = true) => {
+  if (!c.contains(old)) throw new Error('The original object is no longer available.');
+  change(app, () => {
+    c.discardActiveObject();
+    const center = old.getCenterPoint(), index = c.getObjects().indexOf(old);
+    const scale = fit ? Math.min(old.getScaledWidth() / obj.getScaledWidth(), old.getScaledHeight() / obj.getScaledHeight()) : 1;
+    obj.set({ uid: old.uid, edits: old.edits, panelId: old.panelId, angle: old.angle, opacity: old.opacity,
+      scaleX: fit ? obj.scaleX * scale : old.scaleX, scaleY: fit ? obj.scaleY * scale : old.scaleY });
+    c.remove(old);
+    editor.add(obj, { at: center });
+    obj.moveTo(index);
+  });
+};
+
 // ---------------------------------------------------------------- uploads
 app.addFile = async (file, at = null) => {
   const name = file.name || 'Pasted image';
-  if (/svg/.test(file.type) || /\.svg$/i.test(name)) {
-    const text = await file.text();
-    return app.addSVGText(text, name, at);
+  if (/^image\//.test(file.type) || /\.(svg|png|jpe?g)$/i.test(name)) {
+    try {
+      const obj = await readPlot(file, /svg/i.test(file.type + name) ? defaultIconSize() * 1.4 : Math.min(editor.artboard.width, editor.artboard.height) / 2);
+      return editor.add(obj, { center: !at, at });
+    } catch (e) { toast(e.message); return; }
   }
-  if (/^image\//.test(file.type)) {
-    const url = await new Promise((res) => { const r = new FileReader(); r.onload = () => res(r.result); r.readAsDataURL(file); });
-    return new Promise((res) => fabric.Image.fromURL(url, (img) => {
-      const k = Math.min(1, (editor.artboard.width * 0.5) / img.width, (editor.artboard.height * 0.5) / img.height);
-      img.scale(k);
-      img.meta = { kind: 'upload', name, source: 'upload', license: 'user' };
-      img.name = name;
-      editor.add(img, { center: !at, at });
-      res(img);
-    }));
+  if (/json/.test(file.type) || /\.json$/i.test(name)) {
+    try { return await app.openProjectData(JSON.parse(await file.text()), name.replace(/\.json$/i, '')); }
+    catch (e) { toast('Cannot open file. ' + e.message); return; }
   }
-  if (/json/.test(file.type) || /\.json$/i.test(name)) return app.openProjectData(JSON.parse(await file.text()), name.replace(/\.json$/i, ''));
   toast('Unsupported file: ' + name);
 };
 
@@ -418,12 +437,19 @@ window.addEventListener('cut', async (e) => { if (!editor._isTyping(e) && editor
 // ---------------------------------------------------------------- projects & autosave
 const titleIn = $('#docTitle');
 app.title = () => titleIn.value.trim() || 'Untitled figure';
+editor.getTitle = app.title;
+editor.addEventListener('title', e => { titleIn.value = e.detail; });
 const fileName = (ext) => app.title().replace(/[^\w\- ]+/g, '').replace(/\s+/g, '_') + '.' + ext;
 
 app.openProjectData = async (data, title) => {
-  if (!data || !(data.canvas || data.objects)) { toast('Not an BioSketcher project'); return; }
-  await editor.loadJSON(data);
-  titleIn.value = data.title || title || 'Untitled figure';
+  if (data && !data.canvas && Array.isArray(data.objects) && data.objects.some(o => !o?.type)) {
+    try { await app.buildFigure(data); } catch (e) { toast(e.message); }
+    return;
+  }
+  if (!data || !(data.canvas || data.objects)) { toast('Invalid BioSketcher project'); return; }
+  try {
+    await editor.loadJSON({ ...data, title: data.title || title || 'Untitled figure' });
+  } catch (e) { toast(e.message, 5000); return; }
   editor.zoomToFit();
   app.renderProps?.();
   toast('Opened ' + titleIn.value);
@@ -433,7 +459,7 @@ let saveTimer;
 editor.addEventListener('changed', () => {
   clearTimeout(saveTimer);
   saveTimer = setTimeout(() => idbSet('autosave', { title: app.title(), data: editor.toJSON(), time: Date.now() }).catch(() => {}), 1200);
-  app.renderCredits?.();
+  if (!$('#panel-credits').classList.contains('hidden')) app.renderCredits?.();
 });
 titleIn.addEventListener('change', () => editor._changed('title'));
 
@@ -449,7 +475,7 @@ async function projectsDialog() {
   items.sort((a, b) => b.v.time - a.v.time);
   dialog((body, close) => {
     body.append(h('h2', {}, 'Projects saved in this browser'));
-    body.append(h('p', { class: 'note', style: { color: '#7a8696' } }, 'These live in your browser storage only. Use File → Save project to keep a portable .json copy.'));
+    body.append(h('p', { class: 'note', style: { color: '#53647a' } }, 'These live in your browser storage only. Use File → Save project to keep a portable .json copy.'));
     const save = h('button', { class: 'btn', type: 'button' }, `Save current as "${app.title()}"`);
     save.addEventListener('click', async () => { await saveToBrowser(); close(); });
     body.append(save);
@@ -470,11 +496,11 @@ async function projectsDialog() {
 function newDialog() {
   dialog((body, close) => {
     body.append(h('h2', {}, 'New figure'));
-    body.append(h('p', { style: { color: '#7a8696', marginTop: 0 } }, 'Your current figure stays in autosave until you change the new one. Save it first if you want to keep it.'));
+    body.append(h('p', { style: { color: '#53647a', marginTop: 0 } }, 'Your current figure stays in autosave until you change the new one. Save it first if you want to keep it.'));
     const grid = h('div', { class: 'preset-grid' });
     let pick = ARTBOARD_PRESETS[0];
     for (const p of ARTBOARD_PRESETS) {
-      const b = h('button', { type: 'button', class: p === pick ? 'on' : '' }, p[0], h('br'), h('small', { style: { color: '#7a8696' } }, `${p[1]}×${p[2]}`));
+      const b = h('button', { type: 'button', class: p === pick ? 'on' : '' }, p[0], h('br'), h('small', { style: { color: '#53647a' } }, `${p[1]}×${p[2]}`));
       b.addEventListener('click', () => { pick = p; $$('button', grid).forEach((x) => x.classList.remove('on')); b.classList.add('on'); });
       grid.append(b);
     }
@@ -482,7 +508,7 @@ function newDialog() {
     const go = h('button', { class: 'primary', type: 'button' }, 'Create');
     go.addEventListener('click', async () => {
       close();
-      await editor.loadJSON({ artboard: { width: pick[1], height: pick[2], background: '#ffffff' }, canvas: { objects: [] } });
+      await editor.loadJSON({ title: 'Untitled figure', artboard: { width: pick[1], height: pick[2], mm: pick[3], background: '#ffffff' }, canvas: { objects: [] } });
       titleIn.value = 'Untitled figure';
       editor.zoomToFit();
       app.renderProps();
@@ -493,14 +519,22 @@ function newDialog() {
 
 function exportDialog() {
   dialog((body, close) => {
-    const A = editor.artboard;
     body.append(h('h2', {}, 'Export'));
-    let fmt = 'png', dpi = 300, transparent = A.background === 'transparent';
+    const selected = h('input', { type: 'checkbox', disabled: !editor.selected().length });
+    const mm = number(editor.artboard.mm || '', 1, 3000, 'any');
+    mm.required = false;
+    mm.placeholder = 'Use canvas size';
+    const bounds = () => exportBounds(editor, fmt !== 'json' && selected.checked);
+    const scaleFor = A => mm.value ? +mm.value * dpi / (25.4 * A.width) : dpi / 96;
+    let fmt = 'png', dpi = 300, transparent = editor.artboard.background === 'transparent';
     const fmts = h('div', { class: 'preset-grid' });
-    const info = h('div', { class: 'note', style: { color: '#7a8696', margin: '6px 0' } });
+    const info = h('div', { class: 'note', style: { color: '#53647a', margin: '6px 0' } });
     const dpiRow = h('div', { class: 'row' });
     const update = () => {
-      const scale = dpi / 96;
+      const A = bounds();
+      const scale = scaleFor(A);
+      selected.disabled = fmt === 'json' || !editor.selected().length;
+      mm.disabled = fmt === 'json';
       dpiRow.style.display = fmt === 'png' || fmt === 'jpeg' ? '' : 'none';
       info.textContent = {
         png: `${Math.round(A.width * scale)} × ${Math.round(A.height * scale)} px PNG. Best for slides and documents.`,
@@ -515,32 +549,36 @@ function exportDialog() {
       b.addEventListener('click', () => { fmt = k; $$('button', fmts).forEach((x) => x.classList.remove('on')); b.classList.add('on'); update(); });
       fmts.append(b);
     }
-    body.append(fmts);
-    const ds = h('select', {});
-    for (const d of [72, 96, 150, 300, 600]) ds.append(h('option', { value: d, selected: d === dpi }, `${d} dpi (${(d / 96).toFixed(2).replace(/\.?0+$/, '')}×)`));
+    selected.onchange = mm.oninput = update;
+    body.append(fmts, h('label', {}, selected, ' Selection only'), field('Print width (mm, optional)', mm));
+    const ds = h('select', { id: 'export-resolution' });
+    for (const d of [72, 96, 150, 300, 600]) ds.append(h('option', { value: d, selected: d === dpi }, `${d} dpi`));
     ds.addEventListener('change', () => { dpi = +ds.value; update(); });
-    dpiRow.append(h('label', {}, 'Resolution'), ds);
+    dpiRow.append(h('label', { for: 'export-resolution' }, 'Resolution'), ds);
     body.append(dpiRow);
     const tb = h('input', { type: 'checkbox', checked: transparent });
     tb.addEventListener('change', () => (transparent = tb.checked));
     body.append(h('div', { class: 'row' }, h('label', {}, 'Background'), h('label', { style: { width: 'auto', display: 'flex', gap: '6px', alignItems: 'center' } }, tb, 'Transparent (PNG / SVG)')));
-    body.append(info);
+    const error = h('div', { class: 'error', role: 'alert' });
+    body.append(info, h('button', { type: 'button', class: 'btn', onclick: () => { close(); preflight(app, +mm.value); } }, 'Check full figure…'), error);
+    body.append(h('button', { type: 'button', class: 'btn', onclick: () => { close(); teach(app); } }, 'PowerPoint, HTML or animated SVG…'));
     const cr = app.collectCredits().filter((x) => x.attribution);
     if (cr.length) body.append(h('div', { class: 'lic-box' }, `This figure uses ${cr.length} item${cr.length > 1 ? 's' : ''} that need credit. Copy the attribution text from the Credits tab into your figure legend.`));
     update();
     const go = h('button', { class: 'primary', type: 'button' }, 'Download');
     go.addEventListener('click', async () => {
+      if (!body.reportValidity()) return;
+      const options = { selection: selected.checked, mm: +mm.value };
       go.disabled = true;
       go.textContent = 'Working…';
       try {
-        if (fmt === 'png' || fmt === 'jpeg') download(fileName(fmt === 'png' ? 'png' : 'jpg'), toPNG(editor, { scale: dpi / 96, transparent, format: fmt }));
-        else if (fmt === 'svg') download(fileName('svg'), new Blob([toSVG(editor, { transparent })], { type: 'image/svg+xml' }));
-        else if (fmt === 'pdf') download(fileName('pdf'), await toPDF(editor));
+        if (fmt === 'png' || fmt === 'jpeg') download(fileName(fmt === 'png' ? 'png' : 'jpg'), toPNG(editor, { ...options, scale: scaleFor(bounds()), transparent, format: fmt }));
+        else if (fmt === 'svg') download(fileName('svg'), new Blob([toSVG(editor, { ...options, transparent })], { type: 'image/svg+xml' }));
+        else if (fmt === 'pdf') download(fileName('pdf'), await toPDF(editor, options));
         else download(fileName('json'), projectBlob(editor, app.title()));
         close();
       } catch (e) {
-        console.error(e);
-        toast('Export failed: ' + e.message);
+        error.textContent = 'Export failed. ' + e.message;
         go.disabled = false;
         go.textContent = 'Download';
       }
@@ -550,7 +588,7 @@ function exportDialog() {
 }
 
 function shortcutsDialog() {
-  const rows = [['V / H', 'Select / pan tool'], ['A', 'Arrow tool'], ['T', 'Text tool'], ['R / E', 'Rectangle / ellipse'], ['P', 'Freehand pen'], ['Space + drag', 'Pan'], ['Ctrl/⌘ + scroll', 'Zoom'], ['Shift + 1', 'Zoom to fit'], ['Ctrl/⌘ + 0', 'Actual size'], ['Ctrl/⌘ + Z / Shift+Z', 'Undo / redo'], ['Ctrl/⌘ + C / X / V', 'Copy / cut / paste'], ['Ctrl/⌘ + D', 'Duplicate'], ['Ctrl/⌘ + G / Shift+G', 'Group / ungroup'], ['Ctrl/⌘ + A', 'Select all'], ['Delete', 'Delete selection'], ['Arrow keys', 'Nudge (Shift = 10 px)'], ['] / [', 'Forward / backward'], ['Ctrl/⌘ + ] / [', 'Front / back'], ['Ctrl/⌘ + S', 'Save project file'], ['Ctrl/⌘ + E', 'Export'], ['Shift while rotating', 'Snap to 15°'], ['Shift while dragging a point', 'Snap to 45°'], ['Double-click arrow / brush', 'Add a point'], ['Alt + click point', 'Remove a point'], ['Esc', 'Deselect / back to select tool']];
+  const rows = [['F6 / Shift F6', 'Cycle editor areas'], ['Page Up / Down', 'Select layers on focused canvas'], ['Enter / F2', 'Edit selected text / rename focused layer'], ['Ctrl/⌘ + K', 'Find a command'], ['V / H', 'Select / pan tool'], ['A', 'Arrow tool'], ['T', 'Text tool'], ['R / E', 'Rectangle / ellipse'], ['P', 'Freehand pen'], ['Space + drag', 'Pan'], ['Ctrl/⌘ + scroll', 'Zoom'], ['Shift + 1', 'Zoom to fit'], ['Ctrl/⌘ + 0', 'Actual size'], ['Ctrl/⌘ + Z / Shift+Z', 'Undo / redo'], ['Ctrl/⌘ + C / X / V', 'Copy / cut / paste'], ['Ctrl/⌘ + D', 'Duplicate'], ['Ctrl/⌘ + G / Shift+G', 'Group / ungroup'], ['Ctrl/⌘ + A', 'Select all'], ['Delete', 'Delete selection'], ['Arrow keys', 'Nudge (Shift = 10 px)'], ['] / [', 'Forward / backward'], ['Ctrl/⌘ + ] / [', 'Front / back'], ['Ctrl/⌘ + S', 'Save project file'], ['Ctrl/⌘ + E', 'Export'], ['Shift while rotating', 'Snap to 15°'], ['Shift while dragging a point', 'Snap to 45°'], ['Double-click arrow / brush', 'Add a point'], ['Alt + click point', 'Remove a point'], ['Esc', 'Deselect / back to select tool']];
   dialog((body) => {
     body.append(h('h2', {}, 'Keyboard shortcuts'));
     const t = h('table');
@@ -573,16 +611,29 @@ function aboutDialog() {
       t.append(h('tr', {}, h('td', {}, h('a', { href: s.url, target: '_blank', rel: 'noopener' }, s.name)), h('td', {}, counts[k].toLocaleString()), h('td', {}, lic)));
     }
     body.append(t);
-    body.append(h('p', { style: { color: '#7a8696', fontSize: '12px' } }, 'Each icon keeps its own license, shown on hover and in the Credits tab. The editor code is MIT licensed and built on Fabric.js (MIT), jsPDF (MIT) and svg2pdf.js (MIT).'));
+    body.append(h('p', { style: { color: '#53647a', fontSize: '12px' } }, 'Each icon keeps its own license, shown on hover and in the Credits tab. The editor code is MIT licensed and built on Fabric.js (MIT), jsPDF (MIT) and svg2pdf.js (MIT).'));
     body.append(h('div', { class: 'actions' }, h('button', { class: 'btn' }, 'Close')));
   });
 }
 
 // ---------------------------------------------------------------- commands
 const cmds = {
+  ...quickCommands(app),
+  welcome,
+  science: () => scientific(app),
+  teach: () => teach(app),
+  accessibility: () => accessibility(app),
+  report: () => report(app),
+  csv: () => csv(app),
+  code: () => app.codeDialog(),
+  preflight: () => preflight(app),
+  styles: () => styles(app),
+  panels: () => panels(app),
+  replacePlot: () => replacePlot(app),
+  offline: () => offline(app),
   new: newDialog,
   open: async () => { const f = await pickFile('.json,application/json'); if (f) await app.addFile(f); },
-  save: () => { download(fileName('json'), projectBlob(editor, app.title())); saveToBrowser(); },
+  save: () => { editor.flushHistory(); download(fileName('json'), projectBlob(editor, app.title())); saveToBrowser(); },
   projects: projectsDialog,
   import: async () => { const fs = await pickFile('image/*,.svg', true); for (const f of fs || []) await app.addFile(f); },
   export: exportDialog,
@@ -630,6 +681,7 @@ window.addEventListener('keydown', (e) => {
   if ($('#dialog').open) return;
   const mod = e.ctrlKey || e.metaKey, k = e.key.toLowerCase();
   const run = (fn) => { e.preventDefault(); fn(); };
+  if (mod && k === 'k') return run(cmds.commands);
   if (mod && k === 'z') return run(() => (e.shiftKey ? editor.redo() : editor.undo()));
   if (mod && k === 'y') return run(() => editor.redo());
   if (mod && k === 'd') return run(() => editor.duplicate());
@@ -655,7 +707,7 @@ window.addEventListener('keydown', (e) => {
   if (e.key === '[') return run(() => editor.order('backward'));
   const tools = { v: 'select', h: 'pan', a: 'arrow', t: 'text', r: 'rect', e: 'ellipse', p: 'pen' };
   if (tools[k]) return run(() => app.setTool(tools[k], k === 'a' ? { route: 'straight', headEnd: 'arrow' } : {}));
-  if (k === '/' ) return run(() => $('#iconSearch').focus());
+  if (k === '/') return run(() => { $('[data-tab=icons]').click(); $('#iconSearch').focus(); });
 });
 
 // right-click context menu
@@ -701,17 +753,21 @@ c.on('mouse:down', (opt) => {
     return;
   }
   initIconsPanel(app);
+  navigation(app);
+  initCode(app);
   initTemplatesPanel(app);
   const params = new URLSearchParams(location.search);
   const saved = await idbGet('autosave').catch(() => null);
-  if (params.get('template')) app.loadTemplate?.(params.get('template'));
-  else if (saved && saved.data && saved.data.canvas && saved.data.canvas.objects?.length) {
-    await editor.loadJSON(saved.data);
+  if (saved && saved.data && saved.data.canvas && saved.data.canvas.objects?.length) {
     titleIn.value = saved.title || 'Untitled figure';
+    try { await editor.loadJSON(saved.data); }
+    catch (e) { editor.snapshot(); toast('Autosave unavailable. ' + e.message, 5000); }
     editor.zoomToFit();
   } else {
     editor.snapshot();
   }
+  // A gallery link should leave the previous autosave within undo reach.
+  if (params.get('template')) await app.loadTemplate(params.get('template'));
   app.renderProps();
   app.renderLayers();
   $('#zoomLabel').textContent = Math.round(c.getZoom() * 100) + '%';
